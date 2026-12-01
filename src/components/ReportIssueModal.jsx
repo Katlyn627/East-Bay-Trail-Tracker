@@ -61,6 +61,12 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
   const [geoLoading, setGeoLoading] = useState(false);
 
   useEffect(() => {
+    if (!isOpen) {
+      resetForm();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
     if (!isOpen || !navigator.geolocation) return;
 
     setGeoLoading(true);
@@ -289,16 +295,13 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
         {/* Fixed Header */}
         <div className="modal-header border-b border-stone-200/60 pb-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-moss">Guardian Action</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-evergreen">Guardian Action</p>
             <h2 className="font-heading text-2xl font-bold text-forest-deep mt-1">Report a Trail Issue</h2>
           </div>
           <button
             type="button"
-            onClick={() => {
-              resetForm();
-              onClose?.();
-            }}
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-forest-moss transition hover:bg-forest-light/10 hover:text-forest-evergreen"
+            onClick={onClose}
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-forest-evergreen transition hover:bg-forest-evergreen/10"
             aria-label="Close report issue modal"
           >
             <X size={20} />
@@ -315,7 +318,7 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
             )}
 
             <div>
-              <label className="mb-3 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Nature of Issue</label>
+              <label className="mb-3 block text-sm font-bold text-forest-deep uppercase tracking-wider">Nature of Issue</label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {ISSUE_TYPES.map((entry) => (
                   <button
@@ -325,7 +328,7 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
                     className={`flex items-center justify-center gap-2 rounded-xl border-2 px-2 py-3 text-sm font-bold transition-all duration-300 ${
                       formData.issueType === entry.value
                         ? 'border-forest-evergreen bg-forest-evergreen text-white shadow-md'
-                        : 'border-white bg-white text-forest-moss hover:border-forest-light/30 hover:bg-forest-light/5'
+                        : 'border-stone-100 bg-white text-forest-deep hover:border-forest-evergreen/30 hover:bg-forest-evergreen/5'
                     }`}
                   >
                     <span className="text-lg">{entry.icon}</span>
@@ -338,7 +341,7 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="sm:col-span-2 relative" ref={suggestionsRef}>
                 <div className="mb-2 flex items-center justify-between">
-                  <label className="block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Trail Name</label>
+                  <label className="block text-sm font-bold text-forest-deep uppercase tracking-wider">Trail Name</label>
                   {formData.trailName.trim() && (
                     <a
                       href={buildGoogleMapsSearchUrl(
@@ -368,16 +371,16 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
                     className={`nature-input pr-10 ${fieldErrors.trailName ? 'border-red-500 bg-red-50/30' : ''}`}
                     autoComplete="off"
                   />
-                  <Search size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-forest-moss/50" />
+                  <Search size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-forest-evergreen/50" />
                 </div>
                 {fieldErrors.trailName && (
                   <p className="mt-1.5 text-[10px] font-bold text-red-600 uppercase tracking-tight">{fieldErrors.trailName}</p>
                 )}
 
                 {showSuggestions && (trailSearch.suggestions.length > 0 || trailSearch.loading) && (
-                  <div className="absolute z-50 w-full mt-2 bg-white rounded-2xl shadow-2xl border border-forest-light/10 overflow-hidden max-h-72 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200 scrollbar-thin">
+                  <div className="absolute z-50 w-full mt-2 bg-white rounded-2xl shadow-2xl border border-forest-evergreen/10 overflow-hidden max-h-72 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200 scrollbar-thin">
                     {trailSearch.loading && (
-                      <div className="px-4 py-3 text-sm text-forest-moss flex items-center gap-2 bg-sage-mist/10">
+                      <div className="px-4 py-3 text-sm text-forest-evergreen flex items-center gap-2 bg-sage-mist/10">
                         <Loader2 size={14} className="animate-spin" />
                         <span>Searching California trailheads...</span>
                       </div>
@@ -387,9 +390,9 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
                         key={`${suggestion.source}-${suggestion.id}-${idx}`}
                         type="button"
                         onClick={() => handleTrailSelect(suggestion)}
-                        className="w-full px-4 py-3 text-left hover:bg-sage-mist/20 flex items-center gap-3 transition-colors border-b border-forest-light/5 last:border-0"
+                        className="w-full px-4 py-3 text-left hover:bg-sage-mist/20 flex items-center gap-3 transition-colors border-b border-stone-100 last:border-0"
                       >
-                        <div className={`p-2 rounded-full ${suggestion.isTrailhead ? 'bg-poppy/10 text-poppy' : 'bg-forest-moss/10 text-forest-moss'}`}>
+                        <div className={`p-2 rounded-full ${suggestion.isTrailhead ? 'bg-poppy/10 text-poppy' : 'bg-forest-evergreen/10 text-forest-evergreen'}`}>
                           <MapPin size={16} />
                         </div>
                         <div className="flex-1">
@@ -399,7 +402,7 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
                               <span className="text-[9px] bg-poppy/10 text-poppy px-1.5 py-0.5 rounded-full uppercase tracking-tighter">Trailhead</span>
                             )}
                           </div>
-                          <div className="text-[10px] text-forest-moss/70 font-medium truncate">
+                          <div className="text-[10px] text-forest-evergreen font-bold truncate">
                             {suggestion.displayName.includes(',')
                               ? suggestion.displayName.split(',').slice(1).join(',').trim()
                               : suggestion.displayName}
@@ -413,14 +416,14 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Description & Details</label>
+              <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">Description & Details</label>
               <textarea
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}
                 rows={3}
                 placeholder="Describe the issue, location markers, and urgency..."
-                className={`nature-textarea ${fieldErrors.description ? 'border-red-500 bg-red-50/30' : ''}`}
+                className={`nature-textarea text-forest-deep font-medium ${fieldErrors.description ? 'border-red-500 bg-red-50/30' : ''}`}
               />
               {fieldErrors.description && (
                 <p className="mt-1.5 text-[10px] font-bold text-red-600 uppercase tracking-tight">{fieldErrors.description}</p>
@@ -429,7 +432,7 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
 
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="space-y-2">
-                <label className="block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Latitude</label>
+                <label className="block text-sm font-bold text-forest-deep uppercase tracking-wider">Latitude</label>
                 <input
                   type="number"
                   name="latitude"
@@ -437,11 +440,11 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
                   onChange={handleInputChange}
                   step="0.000001"
                   placeholder="37.8734"
-                  className="nature-input"
+                  className="nature-input text-forest-deep font-bold"
                 />
               </div>
               <div className="space-y-2">
-                <label className="block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Longitude</label>
+                <label className="block text-sm font-bold text-forest-deep uppercase tracking-wider">Longitude</label>
                 <input
                   type="number"
                   name="longitude"
@@ -449,18 +452,18 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
                   onChange={handleInputChange}
                   step="0.000001"
                   placeholder="-122.2634"
-                  className="nature-input"
+                  className="nature-input text-forest-deep font-bold"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Priority Level</label>
+              <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">Priority Level</label>
               <select
                 name="severity"
                 value={formData.severity}
                 onChange={handleInputChange}
-                className="nature-input appearance-none cursor-pointer"
+                className="nature-input appearance-none cursor-pointer text-forest-deep font-bold"
               >
                 <option value="low">Low Priority (Maintenance needed)</option>
                 <option value="medium">Medium Priority (Action recommended)</option>
@@ -470,8 +473,8 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
 
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <label className="text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Field Evidence</label>
-                <span className="text-xs font-bold text-forest-moss bg-white px-2 py-1 rounded-full shadow-sm">
+                <label className="text-sm font-bold text-forest-deep uppercase tracking-wider">Field Evidence</label>
+                <span className="text-xs font-bold text-forest-evergreen bg-white px-2 py-1 rounded-full shadow-sm">
                   {photos.length} / {MAX_PHOTOS}
                 </span>
               </div>
@@ -512,7 +515,7 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
                   <button
                     type="button"
                     onClick={() => inputRef.current?.click()}
-                    className="flex min-h-[128px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-forest-moss/30 bg-white/50 text-forest-moss transition-all duration-300 hover:border-forest-evergreen hover:bg-white hover:text-forest-evergreen group"
+                    className="flex min-h-[128px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-forest-evergreen/30 bg-white/50 text-forest-evergreen transition-all duration-300 hover:border-forest-evergreen hover:bg-white hover:text-forest-evergreen group"
                   >
                     <Plus size={24} className="mb-2" />
                     <span className="text-xs font-bold uppercase tracking-wide">Add Photo</span>
@@ -522,8 +525,8 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
             </div>
 
             <div className="flex items-center gap-3 rounded-xl bg-forest-evergreen/5 border border-forest-evergreen/10 px-4 py-3 text-sm text-forest-evergreen">
-              <MapPin size={18} className="shrink-0 text-forest-moss" />
-              <span className="font-medium text-xs">
+              <MapPin size={18} className="shrink-0 text-forest-evergreen" />
+              <span className="font-bold text-xs">
                 {geoLoading ? 'Triangulating position via GPS...' : 'GPS Coordinates will be attached to report.'}
               </span>
             </div>
@@ -534,11 +537,8 @@ function ReportIssueModal({ isOpen, onClose, onSuccess }) {
         <div className="modal-footer border-t border-stone-200/60 pt-5 mt-auto">
           <button
             type="button"
-            onClick={() => {
-              resetForm();
-              onClose?.();
-            }}
-            className="h-11 px-8 rounded-xl font-bold text-forest-moss hover:text-forest-deep hover:bg-forest-light/10 transition-colors"
+            onClick={onClose}
+            className="h-11 px-8 rounded-xl font-bold text-forest-evergreen hover:bg-forest-evergreen/10 transition-colors"
           >
             Cancel
           </button>

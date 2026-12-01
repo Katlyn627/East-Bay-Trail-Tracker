@@ -214,9 +214,9 @@ const LogCleanup = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto pb-12">
+    <div className="max-w-4xl mx-auto pb-12 px-4 sm:px-6">
       {/* Header */}
-      <div className="organic-card bg-forest-gradient p-6 mb-8 text-white relative overflow-hidden shadow-xl">
+      <div className="ebtt-card bg-forest-gradient p-6 sm:p-8 mb-8 text-white relative overflow-hidden shadow-xl !border-none">
         <button
           onClick={() => navigate('/dashboard')}
           className="absolute top-4 right-4 z-20 p-2 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors"
@@ -225,12 +225,12 @@ const LogCleanup = () => {
           <X size={24} />
         </button>
         <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sage-mist border border-white/20 text-xs font-bold mb-4">
+          <div className="nature-badge-white mb-4">
             <Trash2 size={14} />
             RESTORE OUR TRAILS
           </div>
-          <h2 className="text-3xl font-heading font-black">Log Your Cleanup</h2>
-          <p className="text-sage-mist/80 text-sm mt-2 max-w-xl">
+          <h2 className="text-3xl sm:text-4xl font-heading font-black text-white">Log Your Cleanup</h2>
+          <p className="text-sage-mist/80 text-sm mt-2 max-w-xl font-medium">
             Every piece of litter removed protects our local wildlife and ecosystems. Thank you for being a guardian of the East Bay.
           </p>
         </div>
@@ -239,7 +239,7 @@ const LogCleanup = () => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="organic-card p-6 bg-white/90 space-y-8">
+      <form onSubmit={handleSubmit} className="ebtt-card p-6 sm:p-8 bg-white/90 space-y-8">
         <div className="grid gap-6 md:grid-cols-2">
           {/* Trail Search */}
           <div className="md:col-span-2 space-y-2">
@@ -268,7 +268,7 @@ const LogCleanup = () => {
                 <p className="mt-1.5 text-[10px] font-bold text-red-600 uppercase tracking-tight ml-1">{fieldErrors.trailName}</p>
               )}
               {showTrailSuggestions && trailSearch.suggestions.length > 0 && (
-                <div className="absolute z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-2xl border border-forest-moss/20 bg-white shadow-2xl p-2 animate-in fade-in zoom-in-95">
+                <div className="absolute z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-2xl border border-forest-light/20 bg-white shadow-2xl p-2 animate-in fade-in zoom-in-95">
                   {trailSearch.suggestions.map((suggestion, idx) => (
                     <button
                       key={`${suggestion.id}-${idx}`}
@@ -281,7 +281,7 @@ const LogCleanup = () => {
                       className="flex flex-col w-full px-4 py-3 text-left rounded-xl hover:bg-sage-mist transition-colors"
                     >
                       <span className="font-bold text-forest-deep text-sm">{suggestion.name}</span>
-                      <span className="text-xs text-forest-moss">{suggestion.displayName.split(',').slice(1).join(',')}</span>
+                      <span className="text-xs text-forest-evergreen font-bold">{suggestion.displayName.split(',').slice(1).join(',')}</span>
                     </button>
                   ))}
                 </div>
@@ -383,9 +383,9 @@ const LogCleanup = () => {
             <div className="relative group">
               <input type="file" accept="image/*" multiple onChange={handlePhotoUpload} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
               <div className="nature-input border-dashed border-2 flex flex-col items-center justify-center py-8 group-hover:bg-sage-mist/50 transition-colors">
-                <UploadCloud size={32} className="text-forest-moss mb-2" />
+                <UploadCloud size={32} className="text-forest-evergreen mb-2" />
                 <p className="text-sm font-bold text-forest-deep">Tap to attach photos</p>
-                <p className="text-xs text-forest-moss mt-1">Maximum {MAX_PHOTOS} photos allowed</p>
+                <p className="text-xs text-forest-evergreen mt-1">Maximum {MAX_PHOTOS} photos allowed</p>
               </div>
             </div>
 
@@ -421,11 +421,11 @@ const LogCleanup = () => {
           </div>
         )}
 
-        <div className="pt-6 border-t border-forest-moss/10 flex flex-col sm:flex-row items-center justify-end gap-4">
+        <div className="pt-6 border-t border-forest-light/10 flex flex-col sm:flex-row items-center justify-end gap-4">
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="h-11 px-8 rounded-xl font-bold text-forest-moss hover:text-forest-deep hover:bg-forest-light/10 transition-colors"
+            className="h-11 px-8 rounded-xl font-bold text-forest-evergreen hover:text-forest-deep hover:bg-forest-light/10 transition-colors"
           >
             Cancel
           </button>

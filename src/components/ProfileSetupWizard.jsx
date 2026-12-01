@@ -144,14 +144,14 @@ function ProfileSetupWizard() {
       <div className="relative w-full max-w-2xl overflow-hidden rounded-[2.5rem] bg-sage-mist/95 shadow-2xl border border-white/20">
         <div className="flex items-center justify-between border-b border-forest-light/10 bg-white/80 backdrop-blur-md px-6 py-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-moss">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-evergreen">
               Nature Connection
             </p>
             <h2 className="font-heading text-2xl font-bold text-forest-deep">Complete your trail profile</h2>
           </div>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-forest-moss transition hover:bg-forest-light/10"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-forest-evergreen transition hover:bg-forest-light/10"
             aria-label="Close profile wizard"
             disabled
           >
@@ -168,7 +168,7 @@ function ProfileSetupWizard() {
 
           <div className="grid gap-5 md:grid-cols-2">
             <div className="md:col-span-2">
-              <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">
+              <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">
                 <span className="flex items-center gap-2">
                   <Sparkles size={16} className="text-poppy" />
                   Trail Name (Display Name)
@@ -185,7 +185,7 @@ function ProfileSetupWizard() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">
+              <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">
                 <span className="flex items-center gap-2">
                   <MapPin size={16} className="text-forest-evergreen" />
                   Favorite Local Trail
@@ -205,7 +205,7 @@ function ProfileSetupWizard() {
                   placeholder="Search California trails..."
                   className="nature-input shadow-sm pr-10"
                 />
-                <Search size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-forest-moss" />
+                <Search size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-forest-evergreen" />
                 {showHomeTrailSuggestions && homeTrailSuggestions.length > 0 && (
                   <div className="absolute z-20 mt-2 max-h-56 w-full overflow-y-auto rounded-2xl border border-forest-light/10 bg-white/95 backdrop-blur-md shadow-xl py-2">
                     {homeTrailSuggestions.map((suggestion) => (
@@ -220,7 +220,7 @@ function ProfileSetupWizard() {
                       >
                         <span>{suggestion.displayName}</span>
                         {suggestion.source === 'google' && (
-                          <span className="ml-2 text-[10px] font-bold uppercase tracking-widest text-forest-moss/60 group-hover:text-white/70">Maps</span>
+                          <span className="ml-2 text-[10px] font-bold uppercase tracking-widest text-forest-evergreen/60 group-hover:text-white/70">Maps</span>
                         )}
                       </button>
                     ))}
@@ -230,7 +230,7 @@ function ProfileSetupWizard() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">
+              <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">
                 <span className="flex items-center gap-2">
                   <Target size={16} className="text-forest-evergreen" />
                   Base Location
@@ -247,7 +247,7 @@ function ProfileSetupWizard() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">
+              <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">
                 <span className="flex items-center gap-2">
                   <Trophy size={16} className="text-poppy" />
                   Your Bio
@@ -264,7 +264,7 @@ function ProfileSetupWizard() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="mb-3 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Preferred Distance Units</label>
+              <label className="mb-3 block text-sm font-bold text-forest-deep uppercase tracking-wider">Preferred Distance Units</label>
               <div className="inline-flex rounded-2xl border-2 border-white bg-white/50 p-1.5 shadow-sm">
                 {['miles', 'kilometers'].map((unit) => (
                   <button
@@ -274,7 +274,7 @@ function ProfileSetupWizard() {
                     className={`rounded-xl px-6 py-2 text-sm font-bold transition-all duration-300 ${
                       formValues.preferredUnits === unit
                         ? 'bg-forest-evergreen text-white shadow-md'
-                        : 'text-forest-moss hover:text-forest-deep hover:bg-white/50'
+                        : 'text-forest-evergreen hover:text-forest-deep hover:bg-white/50'
                     }`}
                   >
                     {unit === 'miles' ? 'Miles' : 'Kilometers'}

@@ -25,6 +25,7 @@ import {
   Reply,
   Search,
   Share2,
+  Star,
   Trash2,
   Trees,
   Users,
@@ -773,16 +774,19 @@ const CommunityBoard = () => {
   const selectedEventAttendees = selectedEvent ? eventAttendeeProfiles(selectedEvent) : [];
 
   return (
-    <div className="space-y-8 pb-12">
-      <section className="relative overflow-hidden ebtt-card bg-forest-evergreen p-8 text-white shadow-xl !border-none">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 pb-12">
+      <section className="relative overflow-hidden ebtt-card p-6 sm:p-8 shadow-xl">
         <div className="relative z-10">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-sage-mist/80">Community coordination</p>
-          <h2 className="mt-1 text-3xl font-heading font-black text-white leading-tight">Community Board & <br />Volunteer Events</h2>
-          <p className="mt-2 max-w-2xl text-sm text-sage-mist/90 leading-relaxed">
+          <div className="nature-badge-forest mb-4">
+            <Trees size={14} />
+            COMMUNITY COORDINATION
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-heading font-black mb-3 text-forest-deep leading-tight">Community Board & <br className="hidden sm:block" />Volunteer Events</h2>
+          <p className="max-w-2xl text-sm text-forest-deep font-medium leading-relaxed">
             Broadcast trail updates, coordinate cleanup events, and mobilize volunteers with shared map-ready details.
           </p>
         </div>
-        <div className="absolute right-[-20px] top-[-20px] opacity-10 pointer-events-none text-white">
+        <div className="absolute right-[-20px] top-[-20px] text-forest-evergreen opacity-10 pointer-events-none">
           <Trees size={200} />
         </div>
       </section>
@@ -802,15 +806,21 @@ const CommunityBoard = () => {
         </div>
       )}
 
-      <div className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <section className="space-y-6">
           <div className="ebtt-card">
-            <h2 className="text-2xl font-heading text-forest-deep">Community Feed</h2>
-            <p className="mt-2 text-sm text-forest-deep/70">
-              Share trail conditions, cleanup wins, and operational notes with the East Bay volunteer network.
-            </p>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="nature-badge-forest p-2.5">
+                <Users size={24} />
+              </div>
+              <div>
+                <h2 className="text-2xl font-heading text-forest-deep">Community Feed</h2>
+                <p className="text-sm text-forest-evergreen font-semibold">Share updates with the East Bay volunteer network.</p>
+              </div>
+            </div>
 
-            <form onSubmit={handleCreatePost} className="mt-6 grid gap-4">
+            <form onSubmit={handleCreatePost} className="grid gap-4">
+
               <input
                 type="text"
                 value={postForm.title}
@@ -857,7 +867,7 @@ const CommunityBoard = () => {
               </div>
 
               {postTrailSearch.loading && (
-                <p className="text-xs text-forest-moss font-bold">Searching California trails...</p>
+                <p className="text-xs text-forest-evergreen font-black">Searching California trails...</p>
               )}
 
               {postForm.trailName && (
@@ -906,12 +916,12 @@ const CommunityBoard = () => {
 
           <div className="space-y-4">
             {loadingPosts ? (
-              <div className="organic-card p-8 text-center text-forest-moss">
+              <div className="organic-card p-8 text-center text-forest-evergreen">
                 <Loader2 size={32} className="animate-spin mx-auto mb-2 opacity-20" />
                 <p>Loading community posts...</p>
               </div>
             ) : posts.length === 0 ? (
-              <div className="organic-card p-8 text-center text-forest-moss">
+              <div className="organic-card p-8 text-center text-forest-evergreen">
                 <p>No posts yet. Be the first to share a trail update.</p>
               </div>
             ) : (
@@ -933,7 +943,7 @@ const CommunityBoard = () => {
                          />
                          <div>
                            <h3 className="text-lg font-heading font-bold text-forest-deep">{post.title}</h3>
-                           <p className="text-xs font-medium text-forest-moss">
+                           <p className="text-xs font-semibold text-forest-deep/90">
                              {post.authorName || 'Community member'} · {formatTimestamp(post.createdAt)}
                            </p>
                          </div>
@@ -945,7 +955,7 @@ const CommunityBoard = () => {
                           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                             Array.isArray(post.likedBy) && user && post.likedBy.includes(user.uid)
                             ? 'bg-poppy/10 text-poppy border border-poppy/20'
-                            : 'bg-sage-mist text-forest-moss border border-forest/5 hover:border-forest/20'
+                            : 'bg-sage-mist text-forest-deep border border-forest/5 hover:border-forest/20'
                           }`}
                         >
                           <Heart size={14} className={Array.isArray(post.likedBy) && user && post.likedBy.includes(user.uid) ? 'fill-current' : ''} />
@@ -960,7 +970,7 @@ const CommunityBoard = () => {
                               url: `${window.location.origin}${window.location.pathname}?post=${post.id}`,
                             })
                           }
-                          className="p-2 rounded-full bg-sage-mist text-forest-moss hover:text-forest transition-colors border border-forest/5"
+                          className="p-2 rounded-full bg-sage-mist text-forest-deep hover:text-forest transition-colors border border-forest/5"
                         >
                           <Share2 size={16} />
                         </button>
@@ -991,7 +1001,7 @@ const CommunityBoard = () => {
                       </div>
                     )}
 
-                    <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-forest-deep/80">{post.message}</p>
+                    <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-forest-deep font-bold">{post.message}</p>
 
                     <div className="mt-6 flex items-center justify-between border-t border-forest/5 pt-4">
                       <a
@@ -1010,7 +1020,7 @@ const CommunityBoard = () => {
                       <button
                         type="button"
                         onClick={() => setActiveThreadPostId((prev) => (prev === post.id ? null : post.id))}
-                        className="inline-flex items-center gap-2 text-xs font-bold text-forest-moss hover:text-forest transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-bold text-forest-deep hover:text-forest transition-colors"
                       >
                         <MessageCircle size={16} />
                         {activeThreadPostId === post.id ? 'Hide Discussion' : 'Join Discussion'}
@@ -1019,13 +1029,13 @@ const CommunityBoard = () => {
 
                     {activeThreadPostId === post.id && (
                       <div className="mt-6 space-y-4 rounded-2xl bg-sage-mist/50 p-4 border border-forest/5 animate-in slide-in-from-top-2 duration-300">
-                        <h4 className="text-xs font-bold uppercase tracking-widest text-forest-moss">Discussion</h4>
+                        <h4 className="text-xs font-bold uppercase tracking-widest text-forest-evergreen">Discussion</h4>
                         {loadingComments ? (
-                          <p className="text-xs text-forest-moss italic">Gathering responses...</p>
+                          <p className="text-xs text-forest-evergreen italic">Gathering responses...</p>
                         ) : (
                           <div className="space-y-4">
                             {rootComments.length === 0 ? (
-                              <p className="text-xs text-forest-moss italic">No comments yet. Start the discussion below.</p>
+                              <p className="text-xs text-forest-evergreen italic">No comments yet. Start the discussion below.</p>
                             ) : (
                               rootComments.map((comment) => (
                                 <div key={comment.id} className="space-y-3">
@@ -1043,12 +1053,12 @@ const CommunityBoard = () => {
                                           <button
                                             type="button"
                                             onClick={() => handleToggleCommentLike(comment)}
-                                            className="text-forest-moss hover:text-poppy transition-colors"
+                                            className="text-forest-evergreen hover:text-poppy transition-colors"
                                           >
                                             <Heart size={12} className={Array.isArray(comment.likedBy) && user && comment.likedBy.includes(user.uid) ? 'fill-poppy text-poppy' : ''} />
                                           </button>
                                         </div>
-                                        <p className="mt-1 text-sm text-forest-deep/80">{comment.message}</p>
+                                        <p className="mt-1 text-sm text-forest-deep">{comment.message}</p>
                                      </div>
                                   </div>
 
@@ -1065,7 +1075,7 @@ const CommunityBoard = () => {
                                           <p className="text-[10px] font-bold text-forest-deep">
                                             {reply.authorName || 'Volunteer'} · {formatTimestamp(reply.createdAt)}
                                           </p>
-                                          <p className="text-xs text-forest-deep/70">{reply.message}</p>
+                                          <p className="text-xs text-forest-deep font-bold">{reply.message}</p>
                                         </div>
                                       </div>
                                     ))}
@@ -1120,11 +1130,15 @@ const CommunityBoard = () => {
         </section>
 
         <section className="space-y-6">
-          <div className="ebtt-card !bg-forest/5 border-dashed border-2 border-forest/20 shadow-none">
-            <h3 className="text-xl font-heading text-forest-deep">Organize an Event</h3>
-            <p className="mt-2 text-sm text-forest-deep/70">
-              Host a cleanup or group hike. Coordinating our efforts doubles our impact.
+          <div className="ebtt-card !bg-forest/5 border-dashed border-2 border-forest-evergreen/30 shadow-none">
+            <h3 className="text-xl font-heading text-forest-deep flex items-center gap-2">
+              <CalendarDays size={20} className="text-poppy" />
+              Organize an Event
+            </h3>
+            <p className="mt-2 text-sm text-forest-evergreen font-medium">
+              Host a cleanup or group hike. Coordinating efforts doubles our impact.
             </p>
+
 
             <form onSubmit={handleCreateEvent} className="mt-6 grid gap-4">
               <input
@@ -1204,9 +1218,9 @@ const CommunityBoard = () => {
 
           <div className="space-y-4">
             {loadingEvents ? (
-              <div className="ebtt-card p-8 text-center text-forest-moss">Loading events...</div>
+              <div className="ebtt-card p-8 text-center text-forest-deep font-bold">Loading events...</div>
             ) : events.length === 0 ? (
-              <div className="ebtt-card p-8 text-center text-forest-moss bg-white/40">
+              <div className="ebtt-card p-8 text-center text-forest-deep font-bold bg-white/40">
                 <p>No upcoming cleanup hikes. Lead the way!</p>
               </div>
             ) : (
@@ -1229,7 +1243,7 @@ const CommunityBoard = () => {
                            </span>
                         </div>
                         <h4 className="text-lg font-heading font-bold text-forest-deep">{communityEvent.title}</h4>
-                        <p className="text-xs text-forest-moss">Host: {communityEvent.organizerName}</p>
+                        <p className="text-xs text-forest-deep font-bold">Host: {communityEvent.organizerName}</p>
                       </div>
                       <button
                         type="button"
@@ -1247,7 +1261,7 @@ const CommunityBoard = () => {
                       </button>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-2 gap-3 text-xs font-bold text-forest-deep/70">
+                    <div className="mt-4 grid grid-cols-2 gap-3 text-xs font-bold text-forest-deep">
                       <div className="flex items-center gap-2 bg-sage-mist px-3 py-2 rounded-xl">
                         <MapPin size={14} className="text-forest" />
                         <span className="truncate">{communityEvent.trailName}</span>
@@ -1270,14 +1284,14 @@ const CommunityBoard = () => {
                             />
                           ))}
                           {rsvpCount > 4 && (
-                            <div className="h-8 w-8 rounded-full bg-forest-moss text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
+                            <div className="h-8 w-8 rounded-full bg-forest-light text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
                               +{rsvpCount - 4}
                             </div>
                           )}
                        </div>
                        <button
                          type="button"
-                         className="text-xs font-bold text-forest-moss hover:text-forest transition-colors"
+                         className="text-xs font-bold text-forest-deep hover:text-forest transition-colors"
                        >
                          View Details
                        </button>
@@ -1312,8 +1326,8 @@ const CommunityBoard = () => {
                 <div className="modal-body">
                   <div className="grid gap-6 md:grid-cols-2">
                     <div className="ebtt-card bg-white/50">
-                       <h4 className="text-[10px] font-black uppercase tracking-widest text-forest-moss mb-3">Event Details</h4>
-                       <p className="text-sm leading-relaxed text-forest-deep/80">
+                       <h4 className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen mb-3">Event Details</h4>
+                       <p className="text-sm leading-relaxed text-forest-deep font-bold">
                          {selectedEvent.details || 'No additional details provided. Meet at the trailhead!'}
                        </p>
                        <div className="mt-4 flex items-center gap-2 text-xs font-bold text-forest">
@@ -1323,7 +1337,7 @@ const CommunityBoard = () => {
                     </div>
 
                     <div className="ebtt-card bg-white/50">
-                       <h4 className="text-[10px] font-black uppercase tracking-widest text-forest-moss mb-3">Host</h4>
+                       <h4 className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen mb-3">Host</h4>
                        <div className="flex items-center gap-3">
                           <img
                             src={getMemberProfile(selectedEvent.organizerUid).photoURL}
@@ -1332,14 +1346,14 @@ const CommunityBoard = () => {
                           />
                           <div>
                             <p className="text-sm font-bold text-forest-deep">{selectedEvent.organizerName}</p>
-                            <p className="text-[10px] text-forest-moss uppercase font-bold">Trail Coordinator</p>
+                            <p className="text-[10px] text-forest-evergreen uppercase font-bold">Trail Coordinator</p>
                           </div>
                        </div>
                     </div>
                   </div>
 
                   <div className="mt-6">
-                     <h4 className="text-[10px] font-black uppercase tracking-widest text-forest-moss mb-3">Attending ({selectedEventAttendees.length})</h4>
+                     <h4 className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen mb-3">Attending ({selectedEventAttendees.length})</h4>
                      <div className="flex flex-wrap gap-2">
                         {selectedEventAttendees.map((attendee) => (
                           <div key={attendee.uid} className="flex items-center gap-2 bg-white px-2 py-1.5 rounded-lg border border-forest/5 shadow-sm">
@@ -1348,7 +1362,7 @@ const CommunityBoard = () => {
                           </div>
                         ))}
                         {selectedEventAttendees.length === 0 && (
-                          <p className="text-xs italic text-forest-moss">No RSVPs yet. Be the first!</p>
+                          <p className="text-xs italic text-forest-evergreen">No RSVPs yet. Be the first!</p>
                         )}
                      </div>
                   </div>
@@ -1385,14 +1399,20 @@ const CommunityBoard = () => {
           )}
 
           <div className="ebtt-card">
-            <h3 className="text-xl font-heading text-forest-deep">Nature Directory</h3>
-            <p className="mt-2 text-sm text-forest-deep/70">
-              Verified ranger stations, conservation groups, and trailheads.
-            </p>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="nature-badge-forest p-2.5">
+                <Trees size={24} />
+              </div>
+              <div>
+                <h3 className="text-xl font-heading text-forest-deep">Nature Directory</h3>
+                <p className="text-sm text-forest-deep font-bold">Verified ranger stations and groups.</p>
+              </div>
+            </div>
 
-            <div className="mt-6 space-y-4">
+            <div className="space-y-4">
+
               <div className="relative">
-                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-forest-moss" />
+                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-forest-evergreen" />
                 <input
                   type="text"
                   value={resourceSearch}
@@ -1413,60 +1433,66 @@ const CommunityBoard = () => {
 
               <div className="mt-6 space-y-6">
                 {groupedResources.map((group) => (
-                  <div key={group.id} className="space-y-3">
+                    <div className="space-y-3">
                     <h4 className="text-[10px] font-black uppercase tracking-widest text-poppy flex items-center gap-2">
-                       <span className="h-px flex-1 bg-poppy/20"></span>
+                       <span className="h-px flex-1 bg-poppy/30"></span>
                        {group.title}
-                       <span className="h-px flex-1 bg-poppy/20"></span>
+                       <span className="h-px flex-1 bg-poppy/30"></span>
                     </h4>
                     {group.resources.map((resource) => (
-                      <div key={resource.id} className="p-4 rounded-2xl bg-sage-mist/50 border border-forest/10 hover:bg-white hover:shadow-md transition-all">
+                      <div key={resource.id} className="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm hover:border-forest-evergreen/30 hover:shadow-md transition-all group/res">
                         <div className="flex justify-between items-start gap-2">
-                          <p className="font-bold text-forest-deep leading-tight">{resource.name}</p>
-                          <a href={resource.website} target="_blank" rel="noopener noreferrer" className="text-forest hover:text-poppy">
+                          <p className="font-bold text-forest-deep leading-tight group-hover/res:text-forest-evergreen transition-colors">{resource.name}</p>
+                          <a href={resource.website} target="_blank" rel="noopener noreferrer" className="text-forest-evergreen hover:text-poppy transition-colors">
                             <Link2 size={16} />
                           </a>
                         </div>
-                        <p className="mt-1 text-[11px] font-medium text-forest-moss">{resource.type}</p>
-                        <p className="mt-3 text-xs text-forest-deep/60 line-clamp-2">{resource.description}</p>
-                        <div className="mt-4 flex items-center justify-between gap-2">
-                           <a href={`tel:${resource.phone}`} className="text-xs font-bold text-forest-deep hover:text-forest transition-colors underline decoration-forest/20">
+                        <p className="mt-1 text-[10px] font-black text-forest-evergreen uppercase tracking-widest">{resource.type}</p>
+                        <p className="mt-3 text-sm text-forest-deep font-medium leading-relaxed line-clamp-2">{resource.description}</p>
+                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-stone-100 pt-3">
+                           <a href={`tel:${resource.phone}`} className="text-xs font-bold text-forest-deep hover:text-forest transition-colors flex items-center gap-1.5">
+                             <Phone size={12} className="text-forest-evergreen" />
                              {resource.phone}
                            </a>
-                           <a
+                          <a
                             href={buildMapsSearchUrl(resource.mapQuery)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[10px] font-black uppercase tracking-tighter text-forest flex items-center gap-1"
+                            className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen hover:text-white hover:bg-forest-evergreen transition-all flex items-center gap-1 bg-forest/5 px-2 py-1.5 rounded-lg border border-forest/10 shrink-0"
                           >
                             <MapPin size={12} /> Map
                           </a>
                         </div>
                       </div>
                     ))}
+
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 bg-forest-evergreen rounded-[2rem] p-6 text-white text-center relative overflow-hidden shadow-lg shadow-forest-deep/20">
+            <div className="mt-8 bg-forest-gradient rounded-[2rem] p-8 text-white text-center relative overflow-hidden shadow-xl shadow-forest-deep/20">
               <div className="relative z-10">
-                <h4 className="text-sm font-bold uppercase tracking-widest mb-4 opacity-80">Season Goals</h4>
-                <div className="space-y-3">
+                <div className="nature-badge-white mb-6">
+                  <Star size={14} className="text-gold" />
+                  SEASON GOALS
+                </div>
+                <div className="space-y-4">
                   {COMMUNITY_GOALS.map((goal, idx) => (
-                    <div key={idx} className="flex items-center gap-3 text-left">
-                       <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0 border border-white/20">
-                          <Leaf size={12} className="text-gold" />
+                    <div key={idx} className="flex items-start gap-4 text-left">
+                       <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 border border-white/20 mt-0.5">
+                          <Leaf size={14} className="text-gold" />
                        </div>
-                       <p className="text-xs font-medium leading-tight">{goal}</p>
+                       <p className="text-sm font-medium leading-relaxed text-sage-mist">{goal}</p>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="absolute -bottom-4 -right-4 opacity-10">
-                 <Trees size={100} />
+              <div className="absolute -bottom-10 -right-10 opacity-10 pointer-events-none">
+                 <Trees size={180} />
               </div>
             </div>
+
           </div>
         </section>
       </div>

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { addDoc, arrayUnion, collection, doc, increment, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { Camera, Loader2, MapPin, Plus, Trash2, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -49,6 +49,12 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
   const [error, setError] = useState('');
   const [selectedTrailLocation, setSelectedTrailLocation] = useState(null);
   const [showTrailSuggestions, setShowTrailSuggestions] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      resetForm();
+    }
+  }, [isOpen]);
   const { suggestions: trailSuggestions, loading: trailLoading, error: trailError, hasMore: trailHasMore } = useTrailLocationSearch(trailName, {});
   const trailSearch = { suggestions: trailSuggestions, loading: trailLoading, error: trailError, hasMore: trailHasMore };
 
@@ -263,7 +269,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header border-b border-stone-200/60 pb-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-moss">Trail Steward</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-evergreen">Trail Steward</p>
             <h2 className="font-heading text-2xl font-bold text-forest-deep mt-1">Log a Cleanup</h2>
           </div>
 
@@ -273,7 +279,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
               resetForm();
               onClose?.();
             }}
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-forest-moss transition hover:bg-forest-light/10 hover:text-forest-evergreen"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-forest-evergreen transition hover:bg-forest-evergreen/10"
             aria-label="Close cleanup form"
           >
             <X size={20} />
@@ -289,7 +295,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
             )}
 
             <div>
-              <label className="mb-3 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Restoration Type</label>
+              <label className="mb-3 block text-sm font-bold text-forest-deep uppercase tracking-wider">Restoration Type</label>
               <div className="grid grid-cols-2 gap-3">
                 {ISSUE_TYPES.map((entry) => (
                   <button
@@ -299,7 +305,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                     className={`rounded-2xl border-2 px-3 py-3 text-sm font-bold transition-all duration-300 ${
                       issueType === entry.value
                         ? 'border-forest-evergreen bg-forest-evergreen text-white shadow-md'
-                        : 'border-white bg-white text-forest-moss hover:border-forest-light/30 hover:bg-forest-light/5'
+                        : 'border-white bg-white text-forest-deep hover:border-forest-evergreen/30 hover:bg-forest-evergreen/5'
                     }`}
                   >
                     {entry.label}
@@ -310,7 +316,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Trail Name</label>
+                <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">Trail Name</label>
                 <div className="relative">
                   <input
                     type="text"
@@ -332,9 +338,9 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                     className={`nature-input shadow-sm ${fieldErrors.trailName ? 'border-red-500 bg-red-50/30' : ''}`}
                   />
                   {showTrailSuggestions && (trailSearch.suggestions.length > 0 || trailSearch.loading) && (
-                    <div className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-forest-light/10 bg-white/95 backdrop-blur-md shadow-xl py-2 scrollbar-thin">
+                    <div className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-forest-evergreen/10 bg-white/95 backdrop-blur-md shadow-xl py-2 scrollbar-thin">
                       {trailSearch.loading && (
-                        <div className="px-4 py-2 text-xs text-forest-moss flex items-center gap-2 italic">
+                        <div className="px-4 py-2 text-xs text-forest-evergreen flex items-center gap-2 italic">
                           <Loader2 size={12} className="animate-spin" />
                           <span>Searching California...</span>
                         </div>
@@ -348,7 +354,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                             setSelectedTrailLocation(suggestion);
                             setShowTrailSuggestions(false);
                           }}
-                          className="w-full px-4 py-2.5 text-left hover:bg-forest-evergreen hover:text-white transition-colors border-b border-forest-light/5 last:border-0"
+                          className="w-full px-4 py-2.5 text-left hover:bg-forest-evergreen hover:text-white transition-colors border-b border-forest-evergreen/5 last:border-0"
                         >
                           <div className="font-bold text-sm flex items-center gap-2">
                             {suggestion.name}
@@ -360,7 +366,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                         </button>
                       ))}
                       {trailSearch.hasMore && (
-                        <div className="px-4 py-1 text-[9px] text-center text-forest-moss/50 uppercase font-bold tracking-widest">
+                        <div className="px-4 py-1 text-[9px] text-center text-forest-evergreen/70 uppercase font-bold tracking-widest">
                           Showing top results • Keep typing to refine
                         </div>
                       )}
@@ -370,7 +376,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                 {fieldErrors.trailName && (
                   <p className="mt-1.5 text-[10px] font-bold text-red-600 uppercase tracking-tight px-1">{fieldErrors.trailName}</p>
                 )}
-                {trailSearch.loading && <p className="mt-2 text-xs font-medium text-forest-moss animate-pulse px-1">Scanning wilderness database...</p>}
+                {trailSearch.loading && <p className="mt-2 text-xs font-bold text-forest-evergreen animate-pulse px-1">Scanning wilderness database...</p>}
                 {trailSearch.error && <p className="mt-2 text-xs font-bold text-red-600 px-1">{trailSearch.error}</p>}
                 {trailName.trim() && (
                   <a
@@ -391,18 +397,18 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Bags Collected</label>
+                <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">Bags Collected</label>
                 <input
                   type="number"
                   min="0"
                   value={bagCount}
                   onChange={(event) => setBagCount(Math.max(0, Number(event.target.value || 0)))}
-                  className="nature-input shadow-sm"
+                  className="nature-input shadow-sm font-bold"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Miles Logged</label>
+                <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">Miles Logged</label>
                 <input
                   type="number"
                   min="0"
@@ -410,12 +416,12 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                   value={milesLogged}
                   onChange={(event) => setMilesLogged(event.target.value)}
                   placeholder="0.0"
-                  className="nature-input shadow-sm"
+                  className="nature-input shadow-sm font-bold"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Volunteer Hours</label>
+                <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">Volunteer Hours</label>
                 <input
                   type="number"
                   min="0"
@@ -423,12 +429,12 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                   value={hoursWorked}
                   onChange={(event) => setHoursWorked(event.target.value)}
                   placeholder="0.0"
-                  className="nature-input shadow-sm"
+                  className="nature-input shadow-sm font-bold"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Trash Weight (lbs)</label>
+                <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">Trash Weight (lbs)</label>
                 <input
                   type="number"
                   min="0"
@@ -436,13 +442,13 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                   value={weightLbs}
                   onChange={(event) => setWeightLbs(event.target.value)}
                   placeholder="0.0"
-                  className="nature-input shadow-sm"
+                  className="nature-input shadow-sm font-bold"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Cleanup Notes</label>
+              <label className="mb-2 block text-sm font-bold text-forest-deep uppercase tracking-wider">Cleanup Notes</label>
               <textarea
                 rows={3}
                 value={notes}
@@ -452,8 +458,8 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                     setFieldErrors(prev => ({ ...prev, notes: '' }));
                   }
                 }}
-                placeholder="Notes on the work completed today..."
-                className={`nature-textarea shadow-sm ${fieldErrors.notes ? 'border-red-500 bg-red-50/30' : ''}`}
+                placeholder="List work completed, specific locations, and any notable impact..."
+                className={`nature-textarea shadow-sm font-medium text-forest-deep ${fieldErrors.notes ? 'border-red-500 bg-red-50/30' : ''}`}
               />
               {fieldErrors.notes && (
                 <p className="mt-1.5 text-[10px] font-bold text-red-600 uppercase tracking-tight px-1">{fieldErrors.notes}</p>
@@ -462,8 +468,8 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
 
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <label className="text-sm font-bold text-forest-deep/80 uppercase tracking-wider">Before & After Photos</label>
-                <span className="text-xs font-bold text-forest-moss bg-white px-2 py-1 rounded-full shadow-sm">
+                <label className="text-sm font-bold text-forest-deep uppercase tracking-wider">Before & After Photos</label>
+                <span className="text-xs font-bold text-forest-evergreen bg-white px-2 py-1 rounded-full shadow-sm">
                   {photos.length} / {MAX_PHOTOS}
                 </span>
               </div>
@@ -511,9 +517,9 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                   <button
                     type="button"
                     onClick={() => inputRef.current?.click()}
-                    className="flex min-h-[128px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-forest-moss/30 bg-white/50 text-forest-moss transition-all duration-300 hover:border-forest-evergreen hover:bg-white hover:text-forest-evergreen group"
+                    className="flex min-h-[128px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-forest-evergreen/30 bg-white/50 text-forest-evergreen transition-all duration-300 hover:border-forest-evergreen hover:bg-white hover:text-forest-evergreen group"
                   >
-                    <div className="rounded-full bg-forest-moss/10 p-3 group-hover:bg-forest-evergreen group-hover:text-white transition-colors duration-300 mb-2">
+                    <div className="rounded-full bg-forest-evergreen/10 p-3 group-hover:bg-forest-evergreen group-hover:text-white transition-colors duration-300 mb-2">
                       <Plus size={24} />
                     </div>
                     <span className="text-sm font-bold uppercase tracking-wide">Add Photo</span>
@@ -523,8 +529,8 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
             </div>
 
             <div className="flex items-center gap-3 rounded-2xl bg-forest-evergreen/5 border border-forest-evergreen/10 px-4 py-3 text-sm text-forest-evergreen">
-              <MapPin size={18} className="shrink-0 text-forest-moss" />
-              <span className="font-medium">GPS location will be verified on submission.</span>
+              <MapPin size={18} className="shrink-0 text-forest-evergreen" />
+              <span className="font-bold text-xs uppercase tracking-tight">GPS location will be verified on submission.</span>
             </div>
           </div>
 
@@ -535,7 +541,7 @@ function ReportCleanupModal({ isOpen, onClose, onSuccess }) {
                 resetForm();
                 onClose?.();
               }}
-              className="h-11 px-8 rounded-xl font-bold text-forest-moss hover:text-forest-deep hover:bg-forest-light/10 transition-colors"
+              className="h-11 px-8 rounded-xl font-bold text-forest-evergreen hover:bg-forest-evergreen/10 transition-colors"
             >
               Cancel
             </button>

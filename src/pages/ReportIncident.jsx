@@ -208,9 +208,9 @@ const ReportIncident = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto pb-12">
+    <div className="max-w-4xl mx-auto pb-12 px-4 sm:px-6">
       {/* Header */}
-      <div className="ebtt-card bg-forest-evergreen p-6 mb-8 text-white relative overflow-hidden shadow-xl !border-none">
+      <div className="ebtt-card bg-forest-gradient p-6 sm:p-8 mb-8 text-white relative overflow-hidden shadow-xl !border-none">
         <button
           onClick={() => navigate('/dashboard')}
           className="absolute top-4 right-4 z-20 p-2 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors"
@@ -219,11 +219,11 @@ const ReportIncident = () => {
           <X size={24} />
         </button>
         <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white border border-white/30 text-xs font-bold mb-4">
+          <div className="nature-badge-white mb-4">
             <ShieldAlert size={14} />
             MAINTENANCE ALERT
           </div>
-          <h2 className="text-3xl font-heading font-black text-white">Report a Hazard</h2>
+          <h2 className="text-3xl sm:text-4xl font-heading font-black text-white">Report a Hazard</h2>
           <p className="text-white/90 text-sm mt-2 max-w-xl font-medium">
             Help us keep California's trails safe. Your report will be shared with the community and local maintenance crews.
           </p>
@@ -233,7 +233,7 @@ const ReportIncident = () => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="ebtt-card bg-white/90 space-y-8">
+      <form onSubmit={handleSubmit} className="ebtt-card p-6 sm:p-8 bg-white/90 space-y-8">
         <div className="grid gap-6 md:grid-cols-2">
           {/* Trail Name */}
           <div className="md:col-span-2 space-y-2">
@@ -289,7 +289,7 @@ const ReportIncident = () => {
           </div>
 
           {/* Location Capture */}
-          <div className="md:col-span-2 p-4 rounded-2xl bg-sage-mist/50 border-2 border-forest-moss/20">
+          <div className="md:col-span-2 p-4 rounded-2xl bg-sage-mist/50 border-2 border-forest-light/20">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-4">
               <div className="flex items-start gap-3">
                 <div className="p-2 bg-forest/10 rounded-lg text-forest">
@@ -297,7 +297,7 @@ const ReportIncident = () => {
                 </div>
                 <div>
                   <p className="text-sm font-bold text-forest-deep">GPS Location</p>
-                  <p className="text-xs text-forest-moss font-medium">Pinpoint the exact location of the issue.</p>
+                  <p className="text-xs text-forest-evergreen font-bold">Pinpoint the exact location of the issue.</p>
                 </div>
               </div>
               <button
@@ -312,12 +312,12 @@ const ReportIncident = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-white rounded-xl p-3 border border-forest-moss/10">
-                <span className="text-[10px] font-bold text-forest-moss block uppercase tracking-tighter mb-1">Latitude</span>
+              <div className="bg-white rounded-xl p-3 border border-forest-light/10">
+                <span className="text-[10px] font-bold text-forest-evergreen block uppercase tracking-tighter mb-1">Latitude</span>
                 <code className="text-sm font-bold text-forest-deep">{formData.latitude || '--.------'}</code>
               </div>
-              <div className="bg-white rounded-xl p-3 border border-forest-moss/10">
-                <span className="text-[10px] font-bold text-forest-moss block uppercase tracking-tighter mb-1">Longitude</span>
+              <div className="bg-white rounded-xl p-3 border border-forest-light/10">
+                <span className="text-[10px] font-bold text-forest-evergreen block uppercase tracking-tighter mb-1">Longitude</span>
                 <code className="text-sm font-bold text-forest-deep">{formData.longitude || '--.------'}</code>
               </div>
             </div>
@@ -345,9 +345,9 @@ const ReportIncident = () => {
             <div className="relative group">
               <input type="file" accept="image/*" multiple onChange={handlePhotoUpload} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
               <div className="nature-input border-dashed border-2 flex flex-col items-center justify-center py-8 group-hover:bg-sage-mist/50 transition-colors">
-                <UploadCloud size={32} className="text-forest-moss mb-2" />
+                <UploadCloud size={32} className="text-forest-evergreen mb-2" />
                 <p className="text-sm font-bold text-forest-deep">Tap to add photos</p>
-                <p className="text-xs text-forest-moss mt-1">Up to {MAX_PHOTOS} photos allowed</p>
+                <p className="text-xs text-forest-evergreen mt-1">Up to {MAX_PHOTOS} photos allowed</p>
               </div>
             </div>
 
@@ -384,11 +384,11 @@ const ReportIncident = () => {
           </div>
         )}
 
-        <div className="pt-6 border-t border-forest-moss/10 flex flex-col sm:flex-row items-center justify-end gap-4">
+        <div className="pt-6 border-t border-forest-light/10 flex flex-col sm:flex-row items-center justify-end gap-4">
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="h-11 px-8 rounded-xl font-bold text-forest-moss hover:text-forest-deep hover:bg-forest-light/10 transition-colors"
+            className="h-11 px-8 rounded-xl font-bold text-forest-evergreen hover:text-forest-deep hover:bg-forest-light/10 transition-colors"
           >
             Cancel
           </button>

@@ -5,6 +5,7 @@ import {
   Camera,
   Clock3,
   Feather,
+  Footprints,
   ImageOff,
   Leaf,
   Mail,
@@ -14,6 +15,7 @@ import {
   ShieldCheck,
   Sparkles,
   Sprout,
+  Trash2,
   Trees,
   Trophy,
   User,
@@ -28,7 +30,7 @@ const WILDLIFE_BADGES = [
     icon: Mountain,
     progress: (stats) => stats.totalMiles,
     target: 100,
-    accent: 'from-forest-deep via-forest to-forest-light',
+    accent: 'from-forest-deep via-forest to-forest-evergreen',
   },
   {
     id: 'red-fox-trailblazer',
@@ -37,7 +39,7 @@ const WILDLIFE_BADGES = [
     icon: PawPrint,
     progress: (stats) => stats.uniqueTrailsCount,
     target: 5,
-    accent: 'from-poppy via-earth-clay to-poppy-light',
+    accent: 'from-poppy via-earth-clay to-gold',
   },
   {
     id: 'golden-eagle-guardian',
@@ -55,7 +57,7 @@ const WILDLIFE_BADGES = [
     icon: Sprout,
     progress: (stats) => stats.totalBags,
     target: 10,
-    accent: 'from-forest-deep via-forest to-forest-moss',
+    accent: 'from-forest-deep via-forest to-forest-evergreen',
   },
   {
     id: 'grizzly-community-champion',
@@ -64,7 +66,7 @@ const WILDLIFE_BADGES = [
     icon: Trees,
     progress: (stats) => stats.pointsBalance,
     target: 1000,
-    accent: 'from-forest via-forest-moss to-sage-mist',
+    accent: 'from-forest-deep via-forest to-forest-evergreen',
   },
 ];
 
@@ -186,11 +188,11 @@ const Profile = () => {
   const nextTierGap = Math.max(0, nextTier.target - userStats.pointsBalance);
 
   return (
-    <div className="space-y-8 pb-12">
-      <section className="relative overflow-hidden organic-card bg-forest-gradient p-8 text-white shadow-xl">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 pb-12">
+      <section className="relative overflow-hidden ebtt-card bg-forest-evergreen p-6 sm:p-8 text-white shadow-xl !border-none">
         <div className="relative z-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex items-start gap-6">
+            <div className="flex flex-col sm:flex-row items-start gap-6">
               <div className="relative shrink-0">
                 <button
                   type="button"
@@ -218,7 +220,7 @@ const Profile = () => {
                   <button
                     type="button"
                     onClick={handleDeleteProfileImage}
-                    className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-poppy text-white shadow-lg transition hover:bg-poppy-light"
+                    className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-poppy text-white shadow-lg transition hover:scale-110"
                     aria-label="Remove profile picture"
                   >
                     <ImageOff size={14} />
@@ -226,11 +228,12 @@ const Profile = () => {
                 )}
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-poppy-light">
+                <div className="nature-badge-white mb-3">
+                  <User size={14} />
                   {userProfile?.role || user?.role || 'Trail Volunteer'}
-                </p>
-                <h2 className="mt-1 text-4xl font-heading font-black text-white">{displayName}</h2>
-                <p className="mt-3 max-w-xl text-sm text-sage-mist/90 leading-relaxed font-medium">
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-heading font-black text-white">{displayName}</h2>
+                <p className="mt-3 max-w-xl text-sm text-white font-bold">
                   Protecting trails, tracking cleanups, and growing a healthier East Bay landscape one mile at a time.
                 </p>
                 {uploadMessage && <p className="mt-2 text-xs text-gold font-bold">{uploadMessage}</p>}
@@ -238,12 +241,12 @@ const Profile = () => {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-bold text-white shadow-md">
+              <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-bold text-white shadow-md">
                 <Trophy size={16} className="text-gold" />
                 {unlockedCount} / {WILDLIFE_BADGES.length} badges
               </div>
-              <div className="inline-flex items-center gap-2 self-start rounded-full border border-poppy/20 bg-poppy/20 backdrop-blur-sm px-4 py-2 text-sm font-bold text-white shadow-md">
-                <AwardIcon size={16} className="text-poppy-light" />
+              <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-bold text-white shadow-md">
+                <AwardIcon size={16} className="text-gold" />
                 {formatMetric(userStats.pointsBalance)} points
               </div>
             </div>
@@ -251,63 +254,66 @@ const Profile = () => {
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-sm p-4">
-              <div className="flex items-center gap-2 text-sage-mist/70">
-                <Mail size={15} className="text-poppy-light" />
+              <div className="flex items-center gap-2 text-white">
+                <Mail size={15} className="text-gold" />
                 <span className="text-[10px] font-black uppercase tracking-widest">Email</span>
               </div>
               <p className="mt-2 text-sm font-bold text-white truncate">{user?.email || userProfile?.email || 'No email available'}</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-sm p-4">
-              <div className="flex items-center gap-2 text-sage-mist/70">
-                <CalendarDays size={15} className="text-poppy-light" />
+              <div className="flex items-center gap-2 text-white">
+                <CalendarDays size={15} className="text-gold" />
                 <span className="text-[10px] font-black uppercase tracking-widest">Joined</span>
               </div>
               <p className="mt-2 text-sm font-bold text-white">{formatDate(joinDateValue)}</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-sm p-4">
-              <div className="flex items-center gap-2 text-sage-mist/70">
-                <User size={15} className="text-poppy-light" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Profile</span>
+              <div className="flex items-center gap-2 text-white">
+                <ShieldCheck size={15} className="text-gold" />
+                <span className="text-[10px] font-black uppercase tracking-widest">Status</span>
               </div>
-              <p className="mt-2 text-sm font-bold text-white">Trail volunteer • park advocate</p>
+              <p className="mt-2 text-sm font-bold text-white">Verified Contributor</p>
             </div>
           </div>
         </div>
-        <div className="absolute right-[-20px] top-[-20px] opacity-10 pointer-events-none">
+        <div className="absolute right-[-20px] top-[-20px] opacity-10 pointer-events-none text-white">
           <Trees size={300} />
         </div>
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        <section className="organic-card p-6 flex flex-col">
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="ebtt-card flex flex-col">
           <div className="mb-6 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest">Conservation Impact</p>
-              <h3 className="text-2xl font-heading text-forest-deep">Impact Snapshot</h3>
-            </div>
-            <div className="rounded-full bg-sage-mist px-4 py-2 text-[10px] font-black uppercase tracking-widest text-forest">
-              Stats
+            <div className="flex items-center gap-3">
+              <div className="nature-badge-forest p-2.5">
+                <Leaf size={24} />
+              </div>
+              <div>
+                <h3 className="text-2xl font-heading text-forest-deep">Impact Snapshot</h3>
+                <p className="text-sm text-forest-deep font-bold">Your conservation contributions.</p>
+              </div>
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3 flex-1">
-            <div className="rounded-[2rem] rounded-tr-lg rounded-bl-lg border border-forest/10 bg-forest/5 p-5">
+            <div className="rounded-2xl border border-forest-evergreen/10 bg-forest-evergreen/5 p-5">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-forest-moss">Bags</p>
-                <Leaf size={20} className="text-forest" />
+                <p className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Bags</p>
+                <Trash2 size={20} className="text-forest-evergreen" />
               </div>
               <p className="text-3xl font-black text-forest-deep">{formatMetric(userStats.totalBags)}</p>
             </div>
 
-            <div className="rounded-[2rem] rounded-tl-lg rounded-br-lg border border-lupine/10 bg-lupine/5 p-5">
+            <div className="rounded-2xl border border-lupine/10 bg-lupine/5 p-5">
               <div className="flex items-center justify-between gap-3 mb-4">
                 <p className="text-[10px] font-black uppercase tracking-widest text-lupine">Miles</p>
-                <MapPinned size={20} className="text-lupine" />
+                <Footprints size={20} className="text-lupine" />
               </div>
               <p className="text-3xl font-black text-forest-deep">{formatMetric(userStats.totalMiles)}</p>
             </div>
 
-            <div className="rounded-[2rem] rounded-tr-lg rounded-bl-lg border border-poppy/10 bg-poppy/5 p-5">
+            <div className="rounded-2xl border border-poppy/10 bg-poppy/5 p-5">
               <div className="flex items-center justify-between gap-3 mb-4">
                 <p className="text-[10px] font-black uppercase tracking-widest text-poppy">Hours</p>
                 <Clock3 size={20} className="text-poppy" />
@@ -317,61 +323,69 @@ const Profile = () => {
           </div>
         </section>
 
-        <section className="organic-card p-6">
+        <section className="ebtt-card">
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-3 rounded-2xl bg-poppy/10 border border-poppy/20">
+            <div className="nature-badge-forest p-2.5">
               <AwardIcon size={24} className="text-poppy" />
             </div>
-            <h3 className="text-2xl font-heading text-forest-deep">Tier Rewards</h3>
+            <div>
+              <h3 className="text-2xl font-heading text-forest-deep">Tier Rewards</h3>
+              <p className="text-sm text-forest-deep font-bold">Milestones in your volunteer journey.</p>
+            </div>
           </div>
 
           <div className="space-y-4">
             {tierProgress.map((tier) => (
-              <article key={tier.name} className="rounded-2xl border border-sage-mist bg-white p-4 shadow-sm">
+              <article key={tier.name} className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-2 text-sm font-bold text-forest-deep">
-                    <Trees size={16} className={tier.achieved ? 'text-forest' : 'text-forest-moss'} />
+                    <Trees size={16} className={tier.achieved ? 'text-forest' : 'text-forest-deep'} />
                     {tier.name}
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-forest-moss">{tier.target} pts</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">{tier.target} pts</span>
                 </div>
 
-                <p className="mt-1 text-xs font-medium text-forest-deep/60">{tier.perk}</p>
+                <p className="mt-1 text-xs font-bold text-forest-deep">{tier.perk}</p>
 
                 <div className="mt-3 h-2.5 w-full rounded-full bg-sage-mist overflow-hidden">
                   <div
-                    className={`h-full transition-all duration-1000 ${tier.achieved ? 'bg-forest' : 'bg-forest-moss'}`}
+                    className={`h-full transition-all duration-1000 ${tier.achieved ? 'bg-forest' : 'bg-forest-evergreen'}`}
                     style={{ width: `${tier.achieved ? 100 : tier.progressInsideTier}%` }}
                   />
                 </div>
 
-                <p className="mt-2 text-[10px] font-black uppercase text-forest">
+                <p className="mt-2 text-[10px] font-black uppercase text-forest-evergreen">
                   {tier.achieved ? 'Unlocked' : `${Math.round(tier.progressInsideTier)}% complete`}
                 </p>
               </article>
             ))}
           </div>
 
-          <div className="mt-6 rounded-2xl border-2 border-dashed border-poppy/20 bg-poppy/5 p-4">
+          <div className="mt-6 rounded-2xl border-2 border-dashed border-poppy/40 bg-poppy/5 p-4">
             <p className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-poppy">
               <Sprout size={16} />
               Next objective
             </p>
-            <p className="mt-1 text-sm font-bold text-forest-deep/80">
+            <p className="mt-1 text-sm font-bold text-forest-deep">
               Reach {formatMetric(nextTierGap)} more points to unlock {nextTier.name}.
             </p>
           </div>
         </section>
       </div>
 
-      <section className="organic-card p-6">
+      <section className="ebtt-card">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-8">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest">Collection</p>
-            <h3 className="text-2xl font-heading text-forest-deep">Wildlife & Plant Badges</h3>
+          <div className="flex items-center gap-3">
+            <div className="nature-badge-forest p-2.5">
+              <Sparkles size={24} />
+            </div>
+            <div>
+              <h3 className="text-2xl font-heading text-forest-deep">Wildlife & Plant Badges</h3>
+              <p className="text-sm text-forest-deep font-bold">Earned through field work and trail advocacy.</p>
+            </div>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-forest/10 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-forest">
-            <Sparkles size={14} />
+          <div className="inline-flex items-center gap-2 rounded-full bg-forest-evergreen/10 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-forest-evergreen border border-forest-evergreen/20">
+            <Sparkles size={14} className="text-gold" />
             {unlockedCount} Earned
           </div>
         </div>
@@ -382,12 +396,12 @@ const Profile = () => {
             return (
               <article
                 key={badge.id}
-                className="group relative overflow-hidden rounded-[2rem] border border-forest/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
               >
                 <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${badge.accent}`} />
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-forest-moss">{badge.milestone}</p>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">{badge.milestone}</p>
                     <h4 className="mt-2 text-lg font-heading font-bold text-forest-deep">{badge.title}</h4>
                   </div>
                   <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${badge.accent} text-white shadow-lg group-hover:scale-110 transition-transform`}>
@@ -395,12 +409,12 @@ const Profile = () => {
                   </div>
                 </div>
 
-                <p className="mt-4 text-xs font-medium text-forest-deep/60 leading-relaxed">
-                  {badge.unlocked ? 'Unlocked and active on your profile.' : `${Math.max(0, badge.target - badge.currentValue)} away from unlock.`}
+                <p className="mt-4 text-sm font-bold text-forest-deep leading-relaxed">
+                  {badge.unlocked ? 'Unlocked and active on your profile.' : `${formatMetric(Math.max(0, badge.target - badge.currentValue))} away from unlock.`}
                 </p>
 
                 <div className="mt-6">
-                  <div className="mb-2 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-forest-moss">
+                  <div className="mb-2 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-forest-evergreen">
                     <span>
                       {formatMetric(badge.currentValue)} / {formatMetric(badge.target)}
                     </span>
@@ -422,8 +436,8 @@ const Profile = () => {
                     </span>
                   ) : (
                     <span className="flex items-center gap-1.5 text-poppy">
-                      <Sparkles size={14} />
-                      Tracking
+                      <Clock3 size={14} />
+                      In Progress
                     </span>
                   )}
                 </div>
@@ -432,6 +446,7 @@ const Profile = () => {
           })}
         </div>
       </section>
+
     </div>
   );
 };
