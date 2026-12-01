@@ -282,16 +282,16 @@ const Profile = () => {
       </section>
 
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="ebtt-card flex flex-col">
+      <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
+        <section className="rounded-2xl border border-stone-200/80 bg-white shadow-sm p-5 sm:p-6 flex flex-col">
           <div className="mb-6 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="nature-badge-forest p-2.5">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="nature-badge-forest p-2.5 shrink-0">
                 <Leaf size={24} />
               </div>
-              <div>
-                <h3 className="text-2xl font-heading text-forest-deep">Impact Snapshot</h3>
-                <p className="text-sm text-forest-deep font-bold">Your conservation contributions.</p>
+              <div className="min-w-0">
+                <h3 className="text-2xl font-heading text-stone-900 truncate">Impact Snapshot</h3>
+                <p className="text-sm text-stone-600 font-bold truncate">Your conservation contributions.</p>
               </div>
             </div>
           </div>
@@ -302,7 +302,7 @@ const Profile = () => {
                 <p className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Bags</p>
                 <Trash2 size={20} className="text-forest-evergreen" />
               </div>
-              <p className="text-3xl font-black text-forest-deep">{formatMetric(userStats.totalBags)}</p>
+              <p className="text-3xl font-black text-stone-900">{formatMetric(userStats.totalBags)}</p>
             </div>
 
             <div className="rounded-2xl border border-lupine/10 bg-lupine/5 p-5">
@@ -310,7 +310,7 @@ const Profile = () => {
                 <p className="text-[10px] font-black uppercase tracking-widest text-lupine">Miles</p>
                 <Footprints size={20} className="text-lupine" />
               </div>
-              <p className="text-3xl font-black text-forest-deep">{formatMetric(userStats.totalMiles)}</p>
+              <p className="text-3xl font-black text-stone-900">{formatMetric(userStats.totalMiles)}</p>
             </div>
 
             <div className="rounded-2xl border border-poppy/10 bg-poppy/5 p-5">
@@ -318,43 +318,43 @@ const Profile = () => {
                 <p className="text-[10px] font-black uppercase tracking-widest text-poppy">Hours</p>
                 <Clock3 size={20} className="text-poppy" />
               </div>
-              <p className="text-3xl font-black text-forest-deep">{formatMetric(userStats.totalHours)}</p>
+              <p className="text-3xl font-black text-stone-900">{formatMetric(userStats.totalHours)}</p>
             </div>
           </div>
         </section>
 
-        <section className="ebtt-card">
+        <section className="rounded-2xl border border-stone-200/80 bg-white shadow-sm p-5 sm:p-6">
           <div className="flex items-center gap-3 mb-6">
-            <div className="nature-badge-forest p-2.5">
+            <div className="nature-badge-forest p-2.5 shrink-0">
               <AwardIcon size={24} className="text-poppy" />
             </div>
-            <div>
-              <h3 className="text-2xl font-heading text-forest-deep">Tier Rewards</h3>
-              <p className="text-sm text-forest-deep font-bold">Milestones in your volunteer journey.</p>
+            <div className="min-w-0">
+              <h3 className="text-2xl font-heading text-stone-900 truncate">Tier Rewards</h3>
+              <p className="text-sm text-stone-600 font-bold truncate">Milestones in your volunteer journey.</p>
             </div>
           </div>
 
           <div className="space-y-4">
             {tierProgress.map((tier) => (
-              <article key={tier.name} className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+              <article key={tier.name} className="rounded-2xl border border-stone-200/80 bg-stone-50/50 p-4 transition-colors hover:bg-stone-50">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 text-sm font-bold text-forest-deep">
-                    <Trees size={16} className={tier.achieved ? 'text-forest' : 'text-forest-deep'} />
+                  <div className="inline-flex items-center gap-2 text-sm font-bold text-stone-900">
+                    <Trees size={16} className={tier.achieved ? 'text-forest' : 'text-stone-400'} />
                     {tier.name}
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">{tier.target} pts</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-stone-500">{tier.target} pts</span>
                 </div>
 
-                <p className="mt-1 text-xs font-bold text-forest-deep">{tier.perk}</p>
+                <p className="mt-1 text-xs font-bold text-stone-600">{tier.perk}</p>
 
-                <div className="mt-3 h-2.5 w-full rounded-full bg-sage-mist overflow-hidden">
+                <div className="mt-3 h-2.5 w-full rounded-full bg-stone-200 overflow-hidden">
                   <div
                     className={`h-full transition-all duration-1000 ${tier.achieved ? 'bg-forest' : 'bg-forest-evergreen'}`}
                     style={{ width: `${tier.achieved ? 100 : tier.progressInsideTier}%` }}
                   />
                 </div>
 
-                <p className="mt-2 text-[10px] font-black uppercase text-forest-evergreen">
+                <p className="mt-2 text-[10px] font-black uppercase text-stone-500">
                   {tier.achieved ? 'Unlocked' : `${Math.round(tier.progressInsideTier)}% complete`}
                 </p>
               </article>
@@ -366,61 +366,61 @@ const Profile = () => {
               <Sprout size={16} />
               Next objective
             </p>
-            <p className="mt-1 text-sm font-bold text-forest-deep">
+            <p className="mt-1 text-sm font-bold text-stone-900">
               Reach {formatMetric(nextTierGap)} more points to unlock {nextTier.name}.
             </p>
           </div>
         </section>
       </div>
 
-      <section className="ebtt-card">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <div className="nature-badge-forest p-2.5">
+      <section className="rounded-2xl border border-stone-200/80 bg-white shadow-sm p-5 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="nature-badge-forest p-2.5 shrink-0">
               <Sparkles size={24} />
             </div>
-            <div>
-              <h3 className="text-2xl font-heading text-forest-deep">Wildlife & Plant Badges</h3>
-              <p className="text-sm text-forest-deep font-bold">Earned through field work and trail advocacy.</p>
+            <div className="min-w-0">
+              <h3 className="text-2xl font-heading text-stone-900 truncate">Wildlife & Plant Badges</h3>
+              <p className="text-sm text-stone-600 font-bold truncate">Earned through field work and trail advocacy.</p>
             </div>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-forest-evergreen/10 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-forest-evergreen border border-forest-evergreen/20">
+          <div className="inline-flex items-center gap-2 self-start rounded-full bg-stone-100 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-stone-600 border border-stone-200">
             <Sparkles size={14} className="text-gold" />
             {unlockedCount} Earned
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
           {badgeProgress.map((badge) => {
             const Icon = badge.icon;
             return (
               <article
                 key={badge.id}
-                className="group relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                className="group relative overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-5 sm:p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
               >
                 <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${badge.accent}`} />
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">{badge.milestone}</p>
-                    <h4 className="mt-2 text-lg font-heading font-bold text-forest-deep">{badge.title}</h4>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-stone-500 truncate">{badge.milestone}</p>
+                    <h4 className="mt-2 text-lg font-heading font-bold text-stone-900 truncate">{badge.title}</h4>
                   </div>
                   <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${badge.accent} text-white shadow-lg group-hover:scale-110 transition-transform`}>
                     <Icon size={24} />
                   </div>
                 </div>
 
-                <p className="mt-4 text-sm font-bold text-forest-deep leading-relaxed">
+                <p className="mt-4 text-sm font-bold text-stone-600 leading-relaxed min-h-[2.5rem]">
                   {badge.unlocked ? 'Unlocked and active on your profile.' : `${formatMetric(Math.max(0, badge.target - badge.currentValue))} away from unlock.`}
                 </p>
 
                 <div className="mt-6">
-                  <div className="mb-2 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-forest-evergreen">
-                    <span>
+                  <div className="mb-2 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-stone-500">
+                    <span className="font-bold">
                       {formatMetric(badge.currentValue)} / {formatMetric(badge.target)}
                     </span>
-                    <span>{Math.round(badge.percent)}%</span>
+                    <span className="font-bold">{Math.round(badge.percent)}%</span>
                   </div>
-                  <div className="h-3 w-full rounded-full bg-sage-mist overflow-hidden">
+                  <div className="h-3 w-full rounded-full bg-stone-100 overflow-hidden">
                     <div
                       className={`h-full rounded-full bg-gradient-to-r transition-all duration-1000 ${badge.accent}`}
                       style={{ width: `${badge.percent}%` }}
