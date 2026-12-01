@@ -179,22 +179,22 @@ const Dashboard = () => {
 
         {/* Sidebar / Points */}
         <div className="lg:col-span-4 space-y-6">
-           <div className="ebtt-card bg-forest-evergreen text-white shadow-xl relative overflow-hidden !border-none p-6 sm:p-8">
+           <div className="ebtt-card bg-white shadow-xl relative overflow-hidden border border-stone-200/80 p-6 sm:p-8">
              <div className="relative z-10">
-               <div className="flex items-center gap-2 mb-4 opacity-80">
+               <div className="flex items-center gap-2 mb-4">
                  <Star size={16} className="text-gold" />
-                 <span className="text-xs font-bold uppercase tracking-[0.2em]">Rewards Points</span>
+                 <span className="text-xs font-bold text-stone-500 uppercase tracking-[0.2em]">Rewards Points</span>
                </div>
-               <div className="text-5xl font-black mb-2">{impactMetrics.pointsBalance}</div>
-               <p className="text-sage-mist/60 text-sm mb-6 font-medium">Available to redeem for trail gear & perks</p>
+               <div className="text-5xl font-black mb-2 text-stone-900">{impactMetrics.pointsBalance}</div>
+               <p className="text-stone-600 text-sm mb-6 font-medium">Available to redeem for trail gear & perks</p>
                <button
                  onClick={() => setIsPointsDrawerOpen(true)}
-                 className="w-full h-12 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl font-bold transition-all flex items-center justify-center gap-2"
+                 className="w-full h-12 bg-stone-900 hover:bg-stone-800 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-sm"
                >
                  View Rewards Hub <PanelRight size={18} />
                </button>
              </div>
-             <div className="absolute bottom-[-20%] right-[-10%] opacity-20 pointer-events-none text-white">
+             <div className="absolute bottom-[-20%] right-[-10%] opacity-5 pointer-events-none text-stone-900">
                 <Leaf size={120} />
              </div>
            </div>
