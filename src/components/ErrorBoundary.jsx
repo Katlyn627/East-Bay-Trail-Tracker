@@ -24,14 +24,14 @@ class ErrorBoundary extends React.Component {
               <AlertTriangle size={48} />
             </div>
             <h2 className="text-2xl font-heading font-black text-forest-deep mb-2">Something went wrong</h2>
-            <p className="text-forest-moss mb-8 text-sm leading-relaxed">
+            <p className="text-forest-evergreen mb-8 text-sm leading-relaxed">
               An unexpected trail hazard occurred in the app. We've been notified and are working on it.
             </p>
 
             <div className="space-y-3">
               <button
                 onClick={() => window.location.reload()}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-forest text-white rounded-2xl font-bold hover:bg-forest-deep transition-all shadow-lg"
+                className="btn-nature w-full"
               >
                 <RotateCcw size={18} />
                 Try Refreshing
@@ -39,7 +39,7 @@ class ErrorBoundary extends React.Component {
 
               <a
                 href="/"
-                className="w-full flex items-center justify-center gap-2 py-3 bg-white border-2 border-forest/20 text-forest rounded-2xl font-bold hover:bg-forest/5 transition-all"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-white border-2 border-forest-evergreen/20 text-forest-evergreen rounded-2xl font-bold hover:bg-forest-evergreen/5 transition-all"
               >
                 <Home size={18} />
                 Back to Home

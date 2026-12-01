@@ -6,6 +6,7 @@
   /* California Forest Palette */
   --forest-evergreen: #2D5A27;
   --forest-deep: #1B3618;
+  --forest-light: #4F7942;
   --forest-moss: #8A9A5B;
   --poppy-orange: #FF8C00;
   --lupine-purple: #6A5ACD;
@@ -16,17 +17,15 @@
 
   /* Semantic Mappings */
   --ebtt-deep-forest: var(--forest-evergreen);
-  --ebtt-sky-blue: #6A9AB0; /* Muted California Sky */
+  --ebtt-sky-blue: #6A9AB0;
   --ebtt-earth-brown: var(--earth-bark);
   --ebtt-golden: var(--poppy-orange);
-  --ebtt-sand: #D2B48C;
   --ebtt-white: #FFFFFF;
   --ebtt-forest-glow: var(--sage-mist);
-  --ebtt-text: #2C3E2D;
+  --ebtt-text: #1B3618; /* Darker default text for accessibility */
 
   --ebtt-card-radius: 24px;
   --ebtt-card-shadow: 0 10px 25px rgba(27, 54, 24, 0.08);
-  --ebtt-card-glass-bg: rgba(255, 255, 255, 0.9);
 }
 
 * {
@@ -49,12 +48,16 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
-  color: var(--forest-deep);
 }
 
 /* Uniform UI System */
 .ebtt-card {
-  @apply bg-white border border-stone-200/80 shadow-sm rounded-2xl p-5 sm:p-6 transition-all duration-300;
+  @apply border border-stone-200/80 shadow-sm rounded-2xl p-6 transition-all duration-300;
+  background-color: #ffffff;
+}
+
+.bg-forest-gradient {
+  background: linear-gradient(135deg, var(--forest-evergreen) 0%, var(--forest-deep) 100%);
 }
 
 .ebtt-card-interactive {
@@ -62,12 +65,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .organic-card {
-  @apply bg-white/90 backdrop-blur-md border border-forest-light/10 shadow-lg transition-all duration-300;
+  @apply backdrop-blur-md border border-forest-evergreen/10 shadow-lg transition-all duration-300;
+  background-color: rgba(255, 255, 255, 0.95);
   border-radius: 2rem 0.5rem 2rem 0.5rem;
+  color: var(--forest-deep);
 }
 
+
 .organic-card:hover {
-  @apply shadow-xl -translate-y-1 border-forest-light/20;
+  @apply shadow-xl -translate-y-1 border-forest-evergreen/20;
 }
 
 .btn-nature {
@@ -102,15 +108,27 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nature-input {
-  @apply w-full h-12 px-4 bg-white border-2 border-sage-mist rounded-xl focus:border-forest-evergreen focus:ring-0 transition-all outline-none text-forest-deep placeholder:text-forest-moss/60 shadow-sm;
+  @apply w-full h-12 px-4 bg-white border-2 border-sage-mist rounded-xl focus:border-forest-evergreen focus:ring-0 transition-all outline-none text-forest-deep placeholder:text-forest-evergreen/50 shadow-sm;
+}
+
+.nature-badge {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border;
+}
+
+.nature-badge-forest {
+  @apply nature-badge bg-forest-evergreen/10 text-forest-evergreen border-forest-evergreen/20;
+}
+
+.nature-badge-white {
+  @apply nature-badge bg-white/10 text-white border-white/20;
 }
 
 .nature-textarea {
-  @apply w-full px-4 py-3 bg-white border-2 border-sage-mist rounded-xl focus:border-forest-evergreen focus:ring-0 transition-all outline-none text-forest-deep placeholder:text-forest-moss/60 shadow-sm resize-none;
+  @apply w-full px-4 py-3 bg-white border-2 border-sage-mist rounded-xl focus:border-forest-evergreen focus:ring-0 transition-all outline-none text-forest-deep placeholder:text-forest-evergreen/50 shadow-sm resize-none;
 }
 
 .pill-tag {
-  @apply inline-flex items-center gap-1.5 rounded-full bg-forest/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-forest border border-forest/10;
+  @apply inline-flex items-center gap-1.5 rounded-full bg-forest-evergreen/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-forest-evergreen border border-forest-evergreen/10;
 }
 
 /* Modal System */
@@ -123,7 +141,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .modal-header {
-  @apply shrink-0 flex items-center justify-between border-b border-forest-light/10 bg-white px-6 py-5;
+  @apply shrink-0 flex items-center justify-between border-b border-forest-evergreen/10 bg-white px-6 py-5;
 }
 
 .modal-body {
@@ -131,7 +149,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .modal-footer {
-  @apply shrink-0 flex items-center justify-end gap-3 border-t border-forest-light/10 bg-white/50 backdrop-blur-sm px-6 py-5;
+  @apply shrink-0 flex items-center justify-end gap-3 border-t border-forest-evergreen/10 bg-white/50 backdrop-blur-sm px-6 py-5;
 }
 
 /* Custom Scrollbar for a cleaner look */
@@ -144,7 +162,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--forest-moss);
+  background: var(--forest-evergreen);
   border-radius: 10px;
 }
 
@@ -154,9 +172,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Glassmorphism Navigation */
 .glass-nav {
-  @apply fixed bottom-4 left-4 right-4 h-16 bg-white/80 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl z-50 flex items-center justify-around px-4 sm:relative sm:bottom-0 sm:left-0 sm:right-0 sm:rounded-none sm:bg-white sm:border-t sm:border-forest-light/10;
+  @apply fixed bottom-4 left-4 right-4 h-16 bg-white/80 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl z-50 flex items-center justify-around px-4 sm:relative sm:bottom-0 sm:left-0 sm:right-0 sm:rounded-none sm:bg-white sm:border-t sm:border-forest-evergreen/10;
 }
 
-.nature-input {
-  @apply w-full px-4 py-3 bg-white border-2 border-sage-mist rounded-2xl focus:border-forest-evergreen focus:ring-0 transition-colors outline-none text-forest-deep placeholder:text-forest-moss/60;
-}
+

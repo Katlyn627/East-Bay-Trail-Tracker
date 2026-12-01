@@ -183,7 +183,7 @@ export default function TrailReportForm() {
           <h1 className="text-3xl sm:text-4xl font-bold text-forest-deep mb-2 font-heading">
             Report Trail Issue
           </h1>
-          <p className="text-forest-moss font-medium">
+          <p className="text-forest-evergreen font-bold">
             Help us keep trails safe and well-maintained
           </p>
         </div>
@@ -197,11 +197,11 @@ export default function TrailReportForm() {
         )}
 
         {success && (
-          <div className="mb-6 p-4 bg-forest/10 border border-forest/20 rounded-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-2">
-            <CheckCircle className="w-5 h-5 text-forest flex-shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 bg-forest-evergreen/10 border border-forest-evergreen/20 rounded-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-2">
+            <CheckCircle className="w-5 h-5 text-forest-evergreen flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-forest-deep font-bold">Report submitted!</p>
-              <p className="text-forest text-sm font-medium">
+              <p className="text-forest-evergreen text-sm font-bold">
                 You earned 50 points for reporting this issue.
               </p>
             </div>
@@ -231,8 +231,8 @@ export default function TrailReportForm() {
                   }
                   className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${
                     formData.issueType === type.value
-                      ? 'border-forest bg-forest/5 shadow-inner'
-                      : 'border-sage-mist bg-white hover:border-forest-moss/40'
+                      ? 'border-forest-evergreen bg-forest-evergreen/5 shadow-inner'
+                      : 'border-sage-mist bg-white hover:border-forest-evergreen/40'
                   }`}
                 >
                   <span className="text-2xl">{type.icon}</span>
@@ -292,14 +292,14 @@ export default function TrailReportForm() {
           </div>
 
           {/* Location */}
-          <div className="p-6 bg-sage-mist/50 rounded-[2rem] border border-forest-moss/20">
+          <div className="p-6 bg-sage-mist/50 rounded-[2rem] border border-forest-evergreen/20">
             <label className="flex items-center gap-2 text-sm font-bold text-forest-deep mb-4 uppercase tracking-widest">
               <MapPin className="w-4 h-4 text-poppy" />
               Location <span className="text-poppy">*</span>
             </label>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-[10px] font-bold text-forest-moss mb-1 uppercase tracking-tighter">
+                <label className="block text-[10px] font-bold text-forest-evergreen mb-1 uppercase tracking-tighter">
                   Latitude
                 </label>
                 <input
@@ -313,7 +313,7 @@ export default function TrailReportForm() {
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-forest-moss mb-1 uppercase tracking-tighter">
+                <label className="block text-[10px] font-bold text-forest-evergreen mb-1 uppercase tracking-tighter">
                   Longitude
                 </label>
                 <input
@@ -328,7 +328,7 @@ export default function TrailReportForm() {
               </div>
             </div>
             {geoLoading && (
-              <p className="text-xs text-forest font-bold mt-3 flex items-center gap-2">
+              <p className="text-xs text-forest-evergreen font-bold mt-3 flex items-center gap-2">
                 <Loader size={12} className="animate-spin" />
                 Detecting your location...
               </p>
@@ -338,7 +338,7 @@ export default function TrailReportForm() {
           {/* Photo Upload */}
           <div>
             <label className="block text-sm font-bold text-forest-deep mb-4 uppercase tracking-widest">
-              <Camera className="w-4 h-4 inline-block mr-2 text-forest" />
+              <Camera className="w-4 h-4 inline-block mr-2 text-forest-evergreen" />
               Add Photos (up to 5)
             </label>
 
@@ -366,12 +366,12 @@ export default function TrailReportForm() {
 
             {/* Upload Input */}
             <label className="block cursor-pointer">
-              <div className="border-2 border-dashed border-forest-moss/30 rounded-[2rem] p-8 text-center bg-white/50 hover:bg-white hover:border-forest transition-all">
-                <Camera className="w-10 h-10 text-forest-moss mx-auto mb-3" />
+              <div className="border-2 border-dashed border-forest-evergreen/30 rounded-[2rem] p-8 text-center bg-white/50 hover:bg-white hover:border-forest-evergreen transition-all">
+                <Camera className="w-10 h-10 text-forest-evergreen mx-auto mb-3" />
                 <p className="text-sm text-forest-deep font-bold">
                   Capture or Upload Photos
                 </p>
-                <p className="text-xs text-forest-moss mt-1">
+                <p className="text-xs text-forest-evergreen mt-1">
                   JPG or PNG • Max 5 files
                 </p>
               </div>

@@ -25,14 +25,14 @@ const AppShell = () => {
   return (
     <div className="min-h-screen bg-sage-mist nature-pattern flex flex-col">
       {/* Top Navigation Bar - Desktop & Mobile Branding */}
-      <header className="sticky top-0 z-40 bg-forest/90 backdrop-blur-md border-b border-forest-light/20 shadow-md">
+      <header className="sticky top-0 z-40 bg-forest/90 backdrop-blur-md border-b border-forest-evergreen/20 shadow-md">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-white shadow-inner flex items-center justify-center overflow-hidden">
                <img src="/ebtt-app-icon.png" alt="Logo" className="w-7 h-7 object-contain" />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-poppy-light">TRAIL HUB</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-poppy">TRAIL HUB</p>
               <h1 className="text-lg font-heading text-white leading-tight">East Bay Trails</h1>
             </div>
           </div>
@@ -72,14 +72,14 @@ const AppShell = () => {
                   className="h-9 w-9 rounded-full border-2 border-poppy object-cover shadow-sm transition-transform group-hover:scale-105"
                 />
               ) : (
-                <div className="h-9 w-9 rounded-full bg-forest-light flex items-center justify-center text-white border-2 border-white/20">
+                <div className="h-9 w-9 rounded-full bg-forest-evergreen flex items-center justify-center text-white border-2 border-white/20">
                   <User size={20} />
                 </div>
               )}
             </NavLink>
             <button
               onClick={handleLogOut}
-              className="ml-2 p-2 text-sage-mist/60 hover:text-poppy transition-colors"
+              className="ml-2 p-2 text-sage-mist/80 hover:text-poppy transition-colors"
               title="Logout"
             >
               <LogOut size={20} />
@@ -95,7 +95,7 @@ const AppShell = () => {
                   <User size={24} className="text-white" />
                )}
              </NavLink>
-             <button onClick={handleLogOut} className="text-white/70">
+             <button onClick={handleLogOut} className="text-white">
                 <LogOut size={20} />
              </button>
           </div>
@@ -117,7 +117,7 @@ const AppShell = () => {
               to={item.to}
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center w-full h-full gap-1 transition-colors ${
-                  isActive ? 'text-forest font-bold' : 'text-forest-moss/60'
+                  isActive ? 'text-forest-evergreen font-bold' : 'text-forest-evergreen/70'
                 }`
               }
             >
@@ -130,7 +130,7 @@ const AppShell = () => {
           to="/profile"
           className={({ isActive }) =>
             `flex flex-col items-center justify-center w-full h-full gap-1 transition-colors ${
-              isActive ? 'text-forest font-bold' : 'text-forest-moss/60'
+              isActive ? 'text-forest-evergreen font-bold' : 'text-forest-evergreen/70'
             }`
           }
         >
