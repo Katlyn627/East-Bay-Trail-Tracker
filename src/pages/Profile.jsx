@@ -189,7 +189,7 @@ const Profile = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 pb-12">
-      <section className="relative overflow-hidden ebtt-card bg-forest-evergreen p-6 sm:p-8 text-white shadow-xl !border-none">
+      <section className="relative overflow-hidden ebtt-card p-6 sm:p-8 shadow-xl !bg-white">
         <div className="relative z-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex flex-col sm:flex-row items-start gap-6">
@@ -197,7 +197,7 @@ const Profile = () => {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="group relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-[2rem] border-2 border-white/20 bg-forest-deep shadow-xl transition hover:scale-105"
+                  className="group relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-[2rem] border-2 border-stone-200 bg-stone-100 shadow-xl transition hover:scale-105"
                   aria-label="Upload profile picture"
                 >
                   {profileImage ? (
@@ -228,55 +228,55 @@ const Profile = () => {
                 )}
               </div>
               <div>
-                <div className="nature-badge-white mb-3">
+                <div className="nature-badge-forest mb-3">
                   <User size={14} />
                   {userProfile?.role || user?.role || 'Trail Volunteer'}
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-heading font-black text-white">{displayName}</h2>
-                <p className="mt-3 max-w-xl text-sm text-white font-bold">
+                <h2 className="text-3xl sm:text-4xl font-heading font-black text-stone-900">{displayName}</h2>
+                <p className="mt-3 max-w-xl text-sm text-stone-600 font-bold">
                   Protecting trails, tracking cleanups, and growing a healthier East Bay landscape one mile at a time.
                 </p>
-                {uploadMessage && <p className="mt-2 text-xs text-gold font-bold">{uploadMessage}</p>}
+                {uploadMessage && <p className="mt-2 text-xs text-poppy font-bold">{uploadMessage}</p>}
               </div>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-bold text-white shadow-md">
-                <Trophy size={16} className="text-gold" />
+              <div className="inline-flex items-center gap-2 self-start rounded-full border border-forest-evergreen/10 bg-forest-evergreen/5 px-4 py-2 text-sm font-bold text-forest-deep shadow-sm">
+                <Trophy size={16} className="text-poppy" />
                 {unlockedCount} / {WILDLIFE_BADGES.length} badges
               </div>
-              <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-bold text-white shadow-md">
-                <AwardIcon size={16} className="text-gold" />
+              <div className="inline-flex items-center gap-2 self-start rounded-full border border-forest-evergreen/10 bg-forest-evergreen/5 px-4 py-2 text-sm font-bold text-forest-deep shadow-sm">
+                <AwardIcon size={16} className="text-poppy" />
                 {formatMetric(userStats.pointsBalance)} points
               </div>
             </div>
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-sm p-4">
-              <div className="flex items-center gap-2 text-white">
-                <Mail size={15} className="text-gold" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Email</span>
+            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-4 shadow-sm">
+              <div className="flex items-center gap-2">
+                <Mail size={15} className="text-forest-evergreen" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Email</span>
               </div>
-              <p className="mt-2 text-sm font-bold text-white truncate">{user?.email || userProfile?.email || 'No email available'}</p>
+              <p className="mt-2 text-sm font-bold text-stone-800 truncate">{user?.email || userProfile?.email || 'No email available'}</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-sm p-4">
-              <div className="flex items-center gap-2 text-white">
-                <CalendarDays size={15} className="text-gold" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Joined</span>
+            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-4 shadow-sm">
+              <div className="flex items-center gap-2">
+                <CalendarDays size={15} className="text-forest-evergreen" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Joined</span>
               </div>
-              <p className="mt-2 text-sm font-bold text-white">{formatDate(joinDateValue)}</p>
+              <p className="mt-2 text-sm font-bold text-stone-800">{formatDate(joinDateValue)}</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-sm p-4">
-              <div className="flex items-center gap-2 text-white">
-                <ShieldCheck size={15} className="text-gold" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Status</span>
+            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-4 shadow-sm">
+              <div className="flex items-center gap-2">
+                <ShieldCheck size={15} className="text-forest-evergreen" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Status</span>
               </div>
-              <p className="mt-2 text-sm font-bold text-white">Verified Contributor</p>
+              <p className="mt-2 text-sm font-bold text-stone-800">Verified Contributor</p>
             </div>
           </div>
         </div>
-        <div className="absolute right-[-20px] top-[-20px] opacity-10 pointer-events-none text-white">
+        <div className="absolute right-[-20px] top-[-20px] opacity-5 pointer-events-none text-forest-evergreen">
           <Trees size={300} />
         </div>
       </section>
