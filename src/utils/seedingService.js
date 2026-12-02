@@ -2,15 +2,15 @@ import { doc, setDoc, collection, addDoc, getDocs, query, where, serverTimestamp
 import { db } from '../firebase';
 import { DEMO_USERS } from './mockData';
 
-const SEED_FLAG_KEY = 'ebtt_data_seeded_v9';
+const SEED_FLAG_KEY = 'ebtt_data_seeded_v10';
 
 export const seedApplicationData = async (force = false) => {
   if (!force && localStorage.getItem(SEED_FLAG_KEY)) {
-    console.log('Data already seeded (v9). Use force=true to re-seed.');
+    console.log('Data already seeded (v10). Use force=true to re-seed.');
     return;
   }
 
-  console.log('Starting comprehensive data seeding v9 (Clean Discussion States)...');
+  console.log('Starting comprehensive data seeding v10 (Expanded Users & Variants)...');
 
   try {
     const batch = writeBatch(db);
@@ -204,32 +204,36 @@ export const seedApplicationData = async (force = false) => {
       'seed-post-1': [
         { id: 'c1-p1', author: 'demo-elena-hiker', msg: 'The mud was definitely no joke on the Calaveras Ridge side!', likes: 4 },
         { id: 'r1-c1-p1', parent: 'c1-p1', author: 'demo-katlyn-volunteer', msg: 'Totally! We should bring extra bags for muddy boots next time.' },
-        { id: 'c2-p1', author: 'demo-marcus-ranger', msg: 'Thanks for the cleanup, Katlyn. That area had been on our radar.', likes: 2 }
+        { id: 'c2-p1', author: 'demo-marcus-ranger', msg: 'Thanks for the cleanup, Katlyn. That area had been on our radar.', likes: 2 },
+        { id: 'c3-p1', author: 'demo-sam-biker', msg: 'Lower loops are drying out but still greasy. Take it slow!', likes: 3 }
       ],
       'seed-post-2': [
         { id: 'c1-p2', author: 'demo-katlyn-volunteer', msg: 'Are the East Ridge trails still open?', likes: 1 },
         { id: 'r1-c1-p2', parent: 'c1-p2', author: 'demo-marcus-ranger', msg: 'Yes, just the French Trail sections near the stream are restricted.' },
-        { id: 'c2-p2', author: 'demo-elena-hiker', msg: 'Saw some golden eagles near there last week. Worth the closure!', likes: 8 }
+        { id: 'c2-p2', author: 'demo-maya-birder', msg: 'Saw some golden eagles near the restriction zone last week. Worth the closure!', likes: 12 },
+        { id: 'r1-c2-p2', parent: 'c2-p2', author: 'demo-tariq-lead', msg: 'Amazing! We need to make sure the signage is clear there.' }
       ],
       'seed-post-3': [
         { id: 'c1-p3', author: 'demo-marcus-ranger', msg: 'Just checked, the owner picked them up! Thanks for being so proactive Elena.', likes: 5 },
-        { id: 'c2-p3', author: 'demo-katlyn-volunteer', msg: 'Community wins! Glad they were found.', likes: 2 }
+        { id: 'c2-p3', author: 'demo-katlyn-volunteer', msg: 'Community wins! Glad they were found.', likes: 2 },
+        { id: 'c3-p3', author: 'demo-maya-birder', msg: 'Iron Horse is such a high-traffic area, glad this ended well.', likes: 1 }
       ],
       'seed-post-4': [
         { id: 'c1-p4', author: 'demo-elena-hiker', msg: 'I will be there with extra gloves!', likes: 3 },
         { id: 'c2-p4', author: 'demo-marcus-ranger', msg: 'I might be able to drop off some EBRPD official trash bags for the group.', likes: 6 },
-        { id: 'r1-c2-p4', parent: 'c2-p4', author: 'demo-katlyn-volunteer', msg: 'That would be huge! I will DM you the exact meetup spot.' }
+        { id: 'r1-c2-p4', parent: 'c2-p4', author: 'demo-katlyn-volunteer', msg: 'That would be huge! I will DM you the exact meetup spot.' },
+        { id: 'c3-p4', author: 'demo-sam-biker', msg: 'Count me in! I can help carry the heavier loads back to the bin.', likes: 4 }
       ],
       'seed-post-5': [
         { id: 'c1-p5', author: 'demo-marcus-ranger', msg: 'We have a crew scheduled to look at those ruts on Tuesday.', likes: 4 },
         { id: 'c2-p5', author: 'demo-katlyn-volunteer', msg: 'Is the trailhead still accessible for hikers?', likes: 1 },
-        { id: 'r1-c2-p5', parent: 'c2-p5', author: 'demo-elena-hiker', msg: 'Yes, just stick to the edge. It is mostly the center track that is washed out.' }
+        { id: 'r1-c2-p5', parent: 'c2-p5', author: 'demo-sam-biker', msg: 'Yes, just stick to the edge. It is mostly the center track that is washed out. Very deep for MTB though.', likes: 6 }
       ],
       'seed-post-6': [
-        { id: 'c1-p6', author: 'demo-katlyn-volunteer', msg: '500 bags! Incredible progress. Let’s aim for 750 by winter.', likes: 12 },
+        { id: 'c1-p6', author: 'demo-tariq-lead', msg: '500 bags! Incredible progress. Let’s aim for 750 by winter.', likes: 15 },
         { id: 'r1-c1-p6', parent: 'c1-p6', author: 'demo-elena-hiker', msg: 'I’m down for a "Summit Celebration" cleanup hike.' },
         { id: 'nr1-r1-c1-p6', parent: 'r1-c1-p6', author: 'demo-marcus-ranger', msg: 'If you do it at Mt. Diablo, I can arrange a permit waiver!' },
-        { id: 'c2-p6', author: 'demo-elena-hiker', msg: 'So proud of everyone!', likes: 5 }
+        { id: 'c2-p6', author: 'demo-maya-birder', msg: 'So proud of everyone!', likes: 5 }
       ]
     };
 

@@ -67,7 +67,9 @@ const REWARDS_CATALOG = [
     cost: 800,
     desc: 'BPA-free insulated water bottle.',
     icon: Mountain,
-    image: 'https://images.unsplash.com/photo-1602143394801-ff052306f157?auto=format&fit=crop&q=80&w=400'
+    image: 'https://images.unsplash.com/photo-1602143394801-ff052306f157?auto=format&fit=crop&q=80&w=400',
+    hasColors: true,
+    colors: ['Forest Green', 'Trail Amber', 'Alpine Teal', 'Matte Obsidian']
   },
   {
     id: 'trekking-poles',
@@ -76,7 +78,9 @@ const REWARDS_CATALOG = [
     cost: 3500,
     desc: 'Collapsible aluminum poles (pair).',
     icon: Mountain,
-    image: 'https://images.unsplash.com/photo-1533045610271-972173f27471?auto=format&fit=crop&q=80&w=400'
+    image: 'https://images.unsplash.com/photo-1533045610271-972173f27471?auto=format&fit=crop&q=80&w=400',
+    hasColors: true,
+    colors: ['Slate Grey', 'Carbon Black', 'Peak Blue']
   },
   {
     id: 'daypack-pouch',
@@ -85,7 +89,9 @@ const REWARDS_CATALOG = [
     cost: 600,
     desc: 'Weather-resistant internal mesh pouch.',
     icon: Mountain,
-    image: 'https://images.unsplash.com/photo-1544816153-199d889cc98b?auto=format&fit=crop&q=80&w=400'
+    image: 'https://images.unsplash.com/photo-1544816153-199d889cc98b?auto=format&fit=crop&q=80&w=400',
+    hasColors: true,
+    colors: ['Safety Orange', 'Trail Grey', 'Forest Green']
   },
 
   // Outdoor & Nature
@@ -132,6 +138,7 @@ const RewardsHub = ({ isOpen, onClose, pointsBalance }) => {
   const [activeTab, setActiveTab] = useState('catalog'); // 'catalog' | 'history'
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [redemptionStatus, setRedemptionStatus] = useState(null); // { success: boolean, message: string }
+  const [colorSelector, setColorSelector] = useState(null); // { reward: object, selectedColor: string }
 
   const categories = ['All', 'Park Passes', 'Hiking Gear', 'Outdoor & Nature'];
 
@@ -169,15 +176,20 @@ const RewardsHub = ({ isOpen, onClose, pointsBalance }) => {
     ? REWARDS_CATALOG
     : REWARDS_CATALOG.filter(r => r.category === selectedCategory);
 
-  const handleRedeem = async (reward) => {
+  const handleRedeem = async (reward, variant = null) => {
     if (pointsBalance < reward.cost) return;
+
+    if (reward.hasColors && !variant) {
+      setColorSelector({ reward, selectedColor: reward.colors[0] });
+      return;
+    }
 
     try {
       const transaction = {
         id: `txn-${Date.now()}`,
         type: 'redemption',
         rewardId: reward.id,
-        rewardName: reward.name,
+        rewardName: variant ? `${reward.name} (${variant})` : reward.name,
         cost: reward.cost,
         date: new Date().toISOString(),
         voucherCode: Math.random().toString(36).substring(2, 10).toUpperCase()
@@ -194,9 +206,10 @@ const RewardsHub = ({ isOpen, onClose, pointsBalance }) => {
 
       setRedemptionStatus({
         success: true,
-        message: `Successfully redeemed ${reward.name}! Voucher code: ${transaction.voucherCode}`
+        message: `Successfully redeemed ${transaction.rewardName}! Voucher code: ${transaction.voucherCode}`
       });
 
+      setColorSelector(null);
       setTimeout(() => setRedemptionStatus(null), 5000);
     } catch (err) {
       setRedemptionStatus({ success: false, message: 'Redemption failed. Please try again.' });
@@ -308,7 +321,42 @@ const RewardsHub = ({ isOpen, onClose, pointsBalance }) => {
         </div>
 
         {/* Content Area - Maximize Scroll Space */}
-        <div className="flex-1 overflow-y-auto p-6 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto p-6 scrollbar-thin relative">
+          {colorSelector && (
+            <div className="absolute inset-0 z-50 bg-white/95 backdrop-blur-md p-8 animate-in fade-in zoom-in-95">
+              <div className="flex justify-between items-center mb-6">
+                <h4 className="text-xl font-black text-stone-900">Select Variant</h4>
+                <button onClick={() => setColorSelector(null)} className="p-2 hover:bg-stone-100 rounded-full">
+                  <X size={20} className="text-stone-400" />
+                </button>
+              </div>
+              <p className="text-sm text-stone-600 font-bold mb-6">
+                Choose your preferred color for the <span className="text-stone-900">{colorSelector.reward.name}</span>.
+              </p>
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                {colorSelector.reward.colors.map(color => (
+                  <button
+                    key={color}
+                    onClick={() => setColorSelector({ ...colorSelector, selectedColor: color })}
+                    className={`p-4 rounded-2xl border-2 font-bold text-sm transition-all text-center ${
+                      colorSelector.selectedColor === color
+                      ? 'border-emerald-800 bg-emerald-50 text-emerald-900'
+                      : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'
+                    }`}
+                  >
+                    {color}
+                  </button>
+                ))}
+              </div>
+              <button
+                onClick={() => handleRedeem(colorSelector.reward, colorSelector.selectedColor)}
+                className="w-full py-4 bg-emerald-800 hover:bg-emerald-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg transition-all"
+              >
+                Confirm Selection & Redeem
+              </button>
+            </div>
+          )}
+
           {redemptionStatus && (
             <div className={`mb-6 p-4 rounded-2xl border flex items-center gap-3 animate-in fade-in slide-in-from-top-4 ${
               redemptionStatus.success ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'

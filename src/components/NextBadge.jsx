@@ -1,13 +1,24 @@
-import React from 'react';
-import { Award, Shield, Star, Trophy, Target } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award } from 'lucide-react';
 
-const NextBadge = ({ progress = 60, title = "Redwood Guardian", requirement = "Log 5 more cleanups", icon: Icon = Award }) => {
+const NextBadge = ({ progress = 60, title = "Redwood Guardian", requirement = "Log 5 more cleanups", icon: Icon = Award, image }) => {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <div className="flex flex-col w-full">
       <div className="flex items-center gap-4 mb-4">
         <div className="relative group">
-          <div className="w-16 h-16 rounded-2xl bg-poppy/10 flex items-center justify-center border-2 border-dashed border-poppy/30 group-hover:border-poppy/50 transition-colors">
-            <Icon size={32} className="text-poppy" />
+          <div className="w-16 h-16 rounded-2xl bg-poppy/10 flex items-center justify-center border-2 border-dashed border-poppy/30 group-hover:border-poppy/50 transition-colors overflow-hidden">
+            {image && !imgError ? (
+              <img
+                src={image}
+                alt=""
+                className="w-full h-full object-cover opacity-50 grayscale"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <Icon size={32} className="text-poppy opacity-50" />
+            )}
           </div>
           {/* Decorative elements to make it feel less "ghostly" */}
           <div className="absolute -top-1 -right-1 w-4 h-4 bg-gold rounded-full border-2 border-white shadow-sm" />

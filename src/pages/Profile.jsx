@@ -21,60 +21,7 @@ import {
   User,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { RedwoodIcon, FoxIcon, EagleIcon, FernIcon, GrizzlyIcon } from '../assets/BadgeIcons';
-
-const WILDLIFE_BADGES = [
-  {
-    id: 'redwood-sentinel',
-    title: 'Redwood Sentinel',
-    milestone: '100+ miles logged',
-    icon: RedwoodIcon,
-    image: 'https://images.unsplash.com/photo-1547285183-b778263901ba?auto=format&fit=crop&q=80&w=200',
-    progress: (stats) => stats.totalMiles,
-    target: 100,
-    accent: 'from-forest-deep via-forest to-forest-evergreen',
-  },
-  {
-    id: 'red-fox-trailblazer',
-    title: 'Red Fox Trailblazer',
-    milestone: '5+ unique parks explored',
-    icon: FoxIcon,
-    image: 'https://images.unsplash.com/photo-1474511320721-9a6ee39b3534?auto=format&fit=crop&q=80&w=200',
-    progress: (stats) => stats.uniqueTrailsCount,
-    target: 5,
-    accent: 'from-poppy via-earth-clay to-gold',
-  },
-  {
-    id: 'golden-eagle-guardian',
-    title: 'Golden Eagle Guardian',
-    milestone: '50+ volunteer hours',
-    icon: EagleIcon,
-    image: 'https://images.unsplash.com/photo-1611689225620-3e70248bc0f0?auto=format&fit=crop&q=80&w=200',
-    progress: (stats) => stats.totalHours,
-    target: 50,
-    accent: 'from-earth via-earth-sand to-gold',
-  },
-  {
-    id: 'native-fern-protector',
-    title: 'Native Fern Protector',
-    milestone: '10+ trash cleanups completed',
-    icon: FernIcon,
-    image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=200',
-    progress: (stats) => stats.totalBags,
-    target: 10,
-    accent: 'from-forest-deep via-forest to-forest-evergreen',
-  },
-  {
-    id: 'grizzly-community-champion',
-    title: 'California Grizzly Community Champion',
-    milestone: 'Top community contributor',
-    icon: GrizzlyIcon,
-    image: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&q=80&w=200',
-    progress: (stats) => stats.pointsBalance,
-    target: 1000,
-    accent: 'from-forest-deep via-forest to-forest-evergreen',
-  },
-];
+import { WILDLIFE_BADGES } from '../constants/badges';
 
 const TIER_MILESTONES = [
   { name: 'Sprout Tier', target: 100, perk: 'Starter impact badge bundle', icon: Sprout, image: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=100' },
@@ -161,7 +108,7 @@ const Profile = () => {
   const badgeProgress = useMemo(
     () =>
       WILDLIFE_BADGES.map((badge) => {
-        const currentValue = toNumber(badge.progress(userStats));
+        const currentValue = toNumber(userStats[badge.progressKey]);
         const percent = clampPercent((currentValue / badge.target) * 100);
         return {
           ...badge,
