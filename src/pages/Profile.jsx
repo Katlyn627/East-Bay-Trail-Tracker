@@ -21,13 +21,14 @@ import {
   User,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { RedwoodIcon, FoxIcon, EagleIcon, FernIcon, GrizzlyIcon } from '../assets/BadgeIcons';
 
 const WILDLIFE_BADGES = [
   {
     id: 'redwood-sentinel',
     title: 'Redwood Sentinel',
     milestone: '100+ miles logged',
-    icon: Mountain,
+    icon: RedwoodIcon,
     image: 'https://images.unsplash.com/photo-1547285183-b778263901ba?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.totalMiles,
     target: 100,
@@ -37,7 +38,7 @@ const WILDLIFE_BADGES = [
     id: 'red-fox-trailblazer',
     title: 'Red Fox Trailblazer',
     milestone: '5+ unique parks explored',
-    icon: PawPrint,
+    icon: FoxIcon,
     image: 'https://images.unsplash.com/photo-1474511320721-9a6ee39b3534?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.uniqueTrailsCount,
     target: 5,
@@ -47,7 +48,7 @@ const WILDLIFE_BADGES = [
     id: 'golden-eagle-guardian',
     title: 'Golden Eagle Guardian',
     milestone: '50+ volunteer hours',
-    icon: Feather,
+    icon: EagleIcon,
     image: 'https://images.unsplash.com/photo-1611689225620-3e70248bc0f0?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.totalHours,
     target: 50,
@@ -57,7 +58,7 @@ const WILDLIFE_BADGES = [
     id: 'native-fern-protector',
     title: 'Native Fern Protector',
     milestone: '10+ trash cleanups completed',
-    icon: Sprout,
+    icon: FernIcon,
     image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.totalBags,
     target: 10,
@@ -67,7 +68,7 @@ const WILDLIFE_BADGES = [
     id: 'grizzly-community-champion',
     title: 'California Grizzly Community Champion',
     milestone: 'Top community contributor',
-    icon: Trees,
+    icon: GrizzlyIcon,
     image: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.pointsBalance,
     target: 1000,
@@ -398,6 +399,8 @@ const Profile = () => {
         <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
           {badgeProgress.map((badge) => {
             const Icon = badge.icon;
+            const [imgError, setImgError] = useState(false);
+
             return (
               <article
                 key={badge.id}
@@ -410,12 +413,16 @@ const Profile = () => {
                     <h4 className="mt-2 text-lg font-heading font-bold text-stone-900 truncate">{badge.title}</h4>
                   </div>
                   <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${badge.accent} text-white shadow-lg group-hover:scale-110 transition-transform overflow-hidden relative`}>
-                    {badge.image ? (
-                      <img src={badge.image} alt="" className={`absolute inset-0 w-full h-full object-cover ${badge.unlocked ? '' : 'grayscale opacity-40'}`} />
+                    {badge.image && !imgError ? (
+                      <img
+                        src={badge.image}
+                        alt=""
+                        className={`absolute inset-0 w-full h-full object-cover ${badge.unlocked ? '' : 'grayscale opacity-40'}`}
+                        onError={() => setImgError(true)}
+                      />
                     ) : (
-                      <Icon size={24} />
+                      <Icon className={`w-8 h-8 ${badge.unlocked ? 'text-white' : 'opacity-50'}`} />
                     )}
-                    {!badge.unlocked && !badge.image && <Icon size={24} className="opacity-50" />}
                   </div>
                 </div>
 

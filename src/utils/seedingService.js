@@ -2,21 +2,18 @@ import { doc, setDoc, collection, addDoc, getDocs, query, where, serverTimestamp
 import { db } from '../firebase';
 import { DEMO_USERS } from './mockData';
 
-const SEED_FLAG_KEY = 'ebtt_data_seeded_v7';
+const SEED_FLAG_KEY = 'ebtt_data_seeded_v9';
 
 export const seedApplicationData = async (force = false) => {
   if (!force && localStorage.getItem(SEED_FLAG_KEY)) {
-    console.log('Data already seeded (v7). Use force=true to re-seed.');
+    console.log('Data already seeded (v9). Use force=true to re-seed.');
     return;
   }
 
-  console.log('Starting comprehensive data seeding v7 (Force Update Mode)...');
+  console.log('Starting comprehensive data seeding v9 (Clean Discussion States)...');
 
   try {
     const batch = writeBatch(db);
-
-    // ... (rest of seeding logic until Step 5)
-    // Actually I need to replace the whole thing to make sure it's correct.
 
     // 1. Seed User Profiles with rich activity
     for (const user of DEMO_USERS) {
@@ -81,81 +78,6 @@ export const seedApplicationData = async (force = false) => {
         issueType: 'trash',
         status: 'submitted',
         createdAt: new Date('2025-10-12T14:00:00Z'),
-      },
-      {
-        id: 'seed-cleanup-4',
-        uid: 'demo-katlyn-volunteer',
-        userEmail: 'katlyn.volunteer@eastbaytrailtracker.test',
-        userName: 'Volunteer Katlyn',
-        trailName: 'Briones Regional Park',
-        bagCount: 4,
-        totalWeightLbs: 22.0,
-        milesLogged: 5.2,
-        totalHours: 4.0,
-        notes: 'Spring cleaning around Bear Creek staging area.',
-        issueType: 'trash',
-        status: 'submitted',
-        createdAt: new Date('2025-10-14T10:00:00Z'),
-      },
-      {
-        id: 'seed-cleanup-5',
-        uid: 'demo-marcus-ranger',
-        userEmail: 'ranger.marcus@eastbaytrailtracker.test',
-        userName: 'Ranger Marcus',
-        trailName: 'Wildcat Canyon',
-        bagCount: 6,
-        totalWeightLbs: 38.0,
-        milesLogged: 4.5,
-        totalHours: 3.0,
-        notes: 'Removed illegal dumping near the trailhead.',
-        issueType: 'trash',
-        status: 'submitted',
-        createdAt: new Date('2025-10-16T15:00:00Z'),
-      },
-      {
-        id: 'seed-cleanup-6',
-        uid: 'demo-elena-hiker',
-        userEmail: 'elena.hiker@eastbaytrailtracker.test',
-        userName: 'Hiker Elena',
-        trailName: 'Coyote Hills',
-        bagCount: 2,
-        totalWeightLbs: 5.0,
-        milesLogged: 3.5,
-        totalHours: 2.5,
-        notes: 'Marsh cleanup. Found lots of plastic straw wrappers.',
-        issueType: 'trash',
-        status: 'submitted',
-        createdAt: new Date('2025-10-17T11:00:00Z'),
-      },
-      {
-        id: 'seed-cleanup-7',
-        uid: 'demo-katlyn-volunteer',
-        userEmail: 'katlyn.volunteer@eastbaytrailtracker.test',
-        userName: 'Volunteer Katlyn',
-        trailName: 'Anthony Chabot',
-        bagCount: 4,
-        totalWeightLbs: 28.0,
-        milesLogged: 6.0,
-        totalHours: 5.0,
-        notes: 'Cleaning up around the campground area.',
-        issueType: 'trash',
-        status: 'submitted',
-        createdAt: new Date('2025-10-19T09:00:00Z'),
-      },
-      {
-        id: 'seed-cleanup-8',
-        uid: 'demo-marcus-ranger',
-        userEmail: 'ranger.marcus@eastbaytrailtracker.test',
-        userName: 'Ranger Marcus',
-        trailName: 'Morgan Territory',
-        bagCount: 3,
-        totalWeightLbs: 15.0,
-        milesLogged: 5.5,
-        totalHours: 4.0,
-        notes: 'Routine sweep of the main loop.',
-        issueType: 'trash',
-        status: 'submitted',
-        createdAt: new Date('2025-10-22T13:00:00Z'),
       }
     ];
 
@@ -178,30 +100,6 @@ export const seedApplicationData = async (force = false) => {
         longitude: -122.1794,
         status: 'reported',
         createdAt: new Date('2025-10-15T08:30:00Z'),
-      },
-      {
-        id: 'seed-issue-2',
-        uid: 'demo-katlyn-volunteer',
-        issueType: 'erosion',
-        trailName: 'Joaquin Miller Park',
-        description: 'Significant trail washout on Cinderella Trail after the heavy rains.',
-        severity: 'medium',
-        latitude: 37.8105,
-        longitude: -122.1885,
-        status: 'verified',
-        createdAt: new Date('2025-10-18T11:45:00Z'),
-      },
-      {
-        id: 'seed-issue-3',
-        uid: 'demo-elena-hiker',
-        issueType: 'trash',
-        trailName: 'Mount Diablo',
-        description: 'Large amount of construction debris dumped near the North Gate entrance.',
-        severity: 'high',
-        latitude: 37.9200,
-        longitude: -121.9800,
-        status: 'reported',
-        createdAt: new Date('2025-10-26T10:00:00Z'),
       }
     ];
 
@@ -219,7 +117,7 @@ export const seedApplicationData = async (force = false) => {
       }, { merge: true });
     }
 
-    // 4. Seed Community Board Posts (6 posts)
+    // 4. Seed Community Board Posts
     const postSeeds = [
       {
         id: 'seed-post-1',
@@ -301,80 +199,68 @@ export const seedApplicationData = async (force = false) => {
       batch.set(postRef, { ...data, updatedAt: serverTimestamp() }, { merge: true });
     }
 
-    await batch.commit();
+    // 5. Seed Unique Topic-Specific Comments
+    const conversations = {
+      'seed-post-1': [
+        { id: 'c1-p1', author: 'demo-elena-hiker', msg: 'The mud was definitely no joke on the Calaveras Ridge side!', likes: 4 },
+        { id: 'r1-c1-p1', parent: 'c1-p1', author: 'demo-katlyn-volunteer', msg: 'Totally! We should bring extra bags for muddy boots next time.' },
+        { id: 'c2-p1', author: 'demo-marcus-ranger', msg: 'Thanks for the cleanup, Katlyn. That area had been on our radar.', likes: 2 }
+      ],
+      'seed-post-2': [
+        { id: 'c1-p2', author: 'demo-katlyn-volunteer', msg: 'Are the East Ridge trails still open?', likes: 1 },
+        { id: 'r1-c1-p2', parent: 'c1-p2', author: 'demo-marcus-ranger', msg: 'Yes, just the French Trail sections near the stream are restricted.' },
+        { id: 'c2-p2', author: 'demo-elena-hiker', msg: 'Saw some golden eagles near there last week. Worth the closure!', likes: 8 }
+      ],
+      'seed-post-3': [
+        { id: 'c1-p3', author: 'demo-marcus-ranger', msg: 'Just checked, the owner picked them up! Thanks for being so proactive Elena.', likes: 5 },
+        { id: 'c2-p3', author: 'demo-katlyn-volunteer', msg: 'Community wins! Glad they were found.', likes: 2 }
+      ],
+      'seed-post-4': [
+        { id: 'c1-p4', author: 'demo-elena-hiker', msg: 'I will be there with extra gloves!', likes: 3 },
+        { id: 'c2-p4', author: 'demo-marcus-ranger', msg: 'I might be able to drop off some EBRPD official trash bags for the group.', likes: 6 },
+        { id: 'r1-c2-p4', parent: 'c2-p4', author: 'demo-katlyn-volunteer', msg: 'That would be huge! I will DM you the exact meetup spot.' }
+      ],
+      'seed-post-5': [
+        { id: 'c1-p5', author: 'demo-marcus-ranger', msg: 'We have a crew scheduled to look at those ruts on Tuesday.', likes: 4 },
+        { id: 'c2-p5', author: 'demo-katlyn-volunteer', msg: 'Is the trailhead still accessible for hikers?', likes: 1 },
+        { id: 'r1-c2-p5', parent: 'c2-p5', author: 'demo-elena-hiker', msg: 'Yes, just stick to the edge. It is mostly the center track that is washed out.' }
+      ],
+      'seed-post-6': [
+        { id: 'c1-p6', author: 'demo-katlyn-volunteer', msg: '500 bags! Incredible progress. Let’s aim for 750 by winter.', likes: 12 },
+        { id: 'r1-c1-p6', parent: 'c1-p6', author: 'demo-elena-hiker', msg: 'I’m down for a "Summit Celebration" cleanup hike.' },
+        { id: 'nr1-r1-c1-p6', parent: 'r1-c1-p6', author: 'demo-marcus-ranger', msg: 'If you do it at Mt. Diablo, I can arrange a permit waiver!' },
+        { id: 'c2-p6', author: 'demo-elena-hiker', msg: 'So proud of everyone!', likes: 5 }
+      ]
+    };
 
-    // 5. Seed Comments (Subcollections)
-    for (const seed of postSeeds) {
-        const commentsRef = collection(db, 'communityPosts', seed.id, 'comments');
+    for (const [postId, comments] of Object.entries(conversations)) {
+      const postRef = doc(db, 'communityPosts', postId);
+      batch.update(postRef, { commentCount: comments.length });
 
-        if (seed.id === 'seed-post-1') {
-            const c1Ref = doc(commentsRef, 'comment-1');
-            batch.set(c1Ref, {
-                message: 'Wish I could have been there! The Dublin Hills are beautiful.',
-                authorUid: 'demo-elena-hiker',
-                authorName: 'Hiker Elena',
-                createdAt: serverTimestamp(),
-                likes: 3,
-                likedBy: ['demo-marcus-ranger', 'demo-katlyn-volunteer']
-            });
+      const commentsRef = collection(db, 'communityPosts', postId, 'comments');
 
-            // Reply to comment-1
-            batch.set(doc(commentsRef, 'reply-1-1'), {
-                message: 'Next time for sure! We are planning another one for November.',
-                parentCommentId: 'comment-1',
-                authorUid: 'demo-katlyn-volunteer',
-                authorName: 'Volunteer Katlyn',
-                createdAt: serverTimestamp(),
-                likes: 1,
-                likedBy: ['demo-elena-hiker']
-            });
-        }
+      // Delete the old generic comment if it exists from previous seeding versions
+      const genericId = 'generic-comment-' + postId;
+      batch.delete(doc(commentsRef, genericId));
 
-        if (seed.id === 'seed-post-6') {
-            const c2Ref = doc(commentsRef, 'comment-2');
-            batch.set(c2Ref, {
-                message: '500 bags! That is incredible. So proud of this community.',
-                authorUid: 'demo-katlyn-volunteer',
-                authorName: 'Volunteer Katlyn',
-                createdAt: serverTimestamp(),
-                likes: 12,
-                likedBy: ['demo-marcus-ranger', 'demo-elena-hiker']
-            });
-
-            batch.set(doc(commentsRef, 'reply-2-1'), {
-                message: 'Couldn’t have done it without the Tri-Valley crew.',
-                parentCommentId: 'comment-2',
-                authorUid: 'demo-marcus-ranger',
-                authorName: 'Ranger Marcus',
-                createdAt: serverTimestamp(),
-                likes: 5,
-                likedBy: ['demo-katlyn-volunteer']
-            });
-
-            batch.set(doc(commentsRef, 'reply-2-2'), {
-                message: 'Is there a celebration hike planned for this?',
-                parentCommentId: 'comment-2',
-                authorUid: 'demo-elena-hiker',
-                authorName: 'Hiker Elena',
-                createdAt: serverTimestamp(),
-                likes: 2,
-                likedBy: []
-            });
-        }
-
-        const genericId = 'generic-comment-' + seed.id;
-        batch.set(doc(commentsRef, genericId), {
-            message: 'Great update, thanks for sharing with the team!',
-            authorUid: 'demo-marcus-ranger',
-            authorName: 'Ranger Marcus',
-            createdAt: serverTimestamp(),
-            likes: 2,
-            likedBy: ['demo-katlyn-volunteer']
-        });
+      for (const comment of comments) {
+        const user = DEMO_USERS.find(u => u.uid === comment.author);
+        const commentData = {
+          message: comment.msg,
+          authorUid: comment.author,
+          authorName: user?.displayName || 'Community Member',
+          createdAt: serverTimestamp(),
+          likes: comment.likes || 0,
+          likedBy: [],
+          parentCommentId: comment.parent || ''
+        };
+        batch.set(doc(commentsRef, comment.id), commentData, { merge: true });
+      }
     }
 
+    await batch.commit();
     localStorage.setItem(SEED_FLAG_KEY, 'true');
-    console.log('Seeding v6 completed successfully!');
+    console.log('Seeding v8 completed successfully!');
   } catch (error) {
     console.error('Error seeding data:', error);
   }
