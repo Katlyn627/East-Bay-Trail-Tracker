@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   AlertCircle,
@@ -18,6 +18,7 @@ import ReportCleanupModal from '../components/ReportCleanupModal';
 import ReportIssueModal from '../components/ReportIssueModal';
 import NextBadge from '../components/NextBadge';
 import RewardsHub from '../components/RewardsHub';
+import { WILDLIFE_BADGES } from '../constants/badges';
 
 const Dashboard = () => {
   const { userProfile, loading } = useAuth();
@@ -33,15 +34,7 @@ const Dashboard = () => {
     }, 2800);
   };
 
-  if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-sage-mist nature-pattern">
-        <Loader size={32} className="animate-spin text-forest" />
-      </div>
-    );
-  }
-
-  const impactMetrics = {
+  const impactMetrics = useMemo(() => ({
     totalBags: userProfile?.totalBags ?? userProfile?.trashBagsCollected ?? 0,
     totalWeightLbs: userProfile?.totalWeightLbs || 0,
     totalMiles: userProfile?.totalMiles ?? userProfile?.milesLogged ?? 0,
@@ -50,7 +43,21 @@ const Dashboard = () => {
       ? userProfile.uniqueTrails.length
       : 0,
     pointsBalance: userProfile?.pointsBalance || 0,
-  };
+  }), [userProfile]);
+
+  const nextBadge = useMemo(() => {
+    const stats = impactMetrics;
+    const progress = WILDLIFE_BADGES.map(badge => {
+      const current = stats[badge.progressKey] || 0;
+      return {
+        ...badge,
+        current,
+        percent: Math.min(100, (current / badge.target) * 100)
+      };
+    }).filter(b => b.percent < 100);
+
+    return progress[0] || WILDLIFE_BADGES[WILDLIFE_BADGES.length - 1];
+  }, [impactMetrics]);
 
   const quickActions = [
     {
@@ -69,6 +76,14 @@ const Dashboard = () => {
     },
   ];
 
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-sage-mist nature-pattern">
+        <Loader size={32} className="animate-spin text-forest" />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-transparent pb-12 max-w-7xl mx-auto px-4 sm:px-6">
       {/* Hero Impact Section */}
@@ -78,7 +93,9 @@ const Dashboard = () => {
             <Trees size={14} />
             CONSERVATION DASHBOARD
           </div>
-          <h2 className="text-3xl sm:text-4xl font-heading font-black mb-3 text-forest-deep">Welcome Back, Ranger</h2>
+          <h2 className="text-3xl sm:text-4xl font-heading font-black mb-3 text-forest-deep">
+            Welcome Back, {userProfile?.displayName || 'Ranger'}
+          </h2>
           <p className="text-emerald-900/80 max-w-2xl text-sm leading-relaxed font-medium">
             Your contributions keep the East Bay trails safe and beautiful. Track your personal impact and community rewards below.
           </p>
@@ -202,10 +219,11 @@ const Dashboard = () => {
           <div className="ebtt-card border-dashed border-2 border-forest-evergreen/30 p-6">
              <h4 className="font-heading font-bold text-forest-deep mb-4 uppercase text-[10px] tracking-[0.2em]">Next Badge</h4>
              <NextBadge
-               progress={60}
-               title="Redwood Guardian"
-               requirement="Log 5 more cleanups"
-               icon={AwardIcon}
+               progress={Math.round(nextBadge.percent)}
+               title={nextBadge.title}
+               requirement={nextBadge.requirement}
+               icon={nextBadge.icon}
+               image={nextBadge.image}
              />
            </div>
         </div>
