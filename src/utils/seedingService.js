@@ -2,18 +2,21 @@ import { doc, setDoc, collection, addDoc, getDocs, query, where, serverTimestamp
 import { db } from '../firebase';
 import { DEMO_USERS } from './mockData';
 
-const SEED_FLAG_KEY = 'ebtt_data_seeded_v6';
+const SEED_FLAG_KEY = 'ebtt_data_seeded_v7';
 
 export const seedApplicationData = async (force = false) => {
   if (!force && localStorage.getItem(SEED_FLAG_KEY)) {
-    console.log('Data already seeded (v6). Use force=true to re-seed.');
+    console.log('Data already seeded (v7). Use force=true to re-seed.');
     return;
   }
 
-  console.log('Starting comprehensive data seeding v6 (Force Update Mode)...');
+  console.log('Starting comprehensive data seeding v7 (Force Update Mode)...');
 
   try {
     const batch = writeBatch(db);
+
+    // ... (rest of seeding logic until Step 5)
+    // Actually I need to replace the whole thing to make sure it's correct.
 
     // 1. Seed User Profiles with rich activity
     for (const user of DEMO_USERS) {
@@ -304,9 +307,9 @@ export const seedApplicationData = async (force = false) => {
     for (const seed of postSeeds) {
         const commentsRef = collection(db, 'communityPosts', seed.id, 'comments');
 
-        // Add specific comments for v4 richness
         if (seed.id === 'seed-post-1') {
-            batch.set(doc(commentsRef, 'comment-1'), {
+            const c1Ref = doc(commentsRef, 'comment-1');
+            batch.set(c1Ref, {
                 message: 'Wish I could have been there! The Dublin Hills are beautiful.',
                 authorUid: 'demo-elena-hiker',
                 authorName: 'Hiker Elena',
@@ -314,10 +317,22 @@ export const seedApplicationData = async (force = false) => {
                 likes: 3,
                 likedBy: ['demo-marcus-ranger', 'demo-katlyn-volunteer']
             });
+
+            // Reply to comment-1
+            batch.set(doc(commentsRef, 'reply-1-1'), {
+                message: 'Next time for sure! We are planning another one for November.',
+                parentCommentId: 'comment-1',
+                authorUid: 'demo-katlyn-volunteer',
+                authorName: 'Volunteer Katlyn',
+                createdAt: serverTimestamp(),
+                likes: 1,
+                likedBy: ['demo-elena-hiker']
+            });
         }
 
         if (seed.id === 'seed-post-6') {
-            batch.set(doc(commentsRef, 'comment-2'), {
+            const c2Ref = doc(commentsRef, 'comment-2');
+            batch.set(c2Ref, {
                 message: '500 bags! That is incredible. So proud of this community.',
                 authorUid: 'demo-katlyn-volunteer',
                 authorName: 'Volunteer Katlyn',
@@ -325,20 +340,37 @@ export const seedApplicationData = async (force = false) => {
                 likes: 12,
                 likedBy: ['demo-marcus-ranger', 'demo-elena-hiker']
             });
-        }
 
-        const q = query(commentsRef, where('authorUid', '==', 'demo-marcus-ranger'));
-        const snap = await getDocs(q);
-        if (snap.empty) {
-            batch.set(doc(commentsRef, 'generic-comment-' + seed.id), {
-                message: 'Great update, thanks for sharing!',
+            batch.set(doc(commentsRef, 'reply-2-1'), {
+                message: 'Couldn’t have done it without the Tri-Valley crew.',
+                parentCommentId: 'comment-2',
                 authorUid: 'demo-marcus-ranger',
                 authorName: 'Ranger Marcus',
                 createdAt: serverTimestamp(),
-                likes: 2,
+                likes: 5,
                 likedBy: ['demo-katlyn-volunteer']
             });
+
+            batch.set(doc(commentsRef, 'reply-2-2'), {
+                message: 'Is there a celebration hike planned for this?',
+                parentCommentId: 'comment-2',
+                authorUid: 'demo-elena-hiker',
+                authorName: 'Hiker Elena',
+                createdAt: serverTimestamp(),
+                likes: 2,
+                likedBy: []
+            });
         }
+
+        const genericId = 'generic-comment-' + seed.id;
+        batch.set(doc(commentsRef, genericId), {
+            message: 'Great update, thanks for sharing with the team!',
+            authorUid: 'demo-marcus-ranger',
+            authorName: 'Ranger Marcus',
+            createdAt: serverTimestamp(),
+            likes: 2,
+            likedBy: ['demo-katlyn-volunteer']
+        });
     }
 
     localStorage.setItem(SEED_FLAG_KEY, 'true');

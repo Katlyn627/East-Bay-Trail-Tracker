@@ -1064,21 +1064,75 @@ const CommunityBoard = () => {
 
                                   {/* Replies */}
                                   <div className="ml-11 space-y-3">
-                                    {(repliesByParent[comment.id] || []).map((reply) => (
-                                      <div key={reply.id} className="flex gap-2">
-                                        <img
-                                          src={getMemberProfile(reply.authorUid).photoURL}
-                                          className="w-6 h-6 rounded-full border border-white object-cover"
-                                          alt=""
-                                        />
-                                        <div className="flex-1 bg-forest/5 rounded-xl rounded-tl-none p-2 border border-forest/5">
-                                          <p className="text-[10px] font-bold text-forest-deep">
-                                            {reply.authorName || 'Volunteer'} · {formatTimestamp(reply.createdAt)}
-                                          </p>
-                                          <p className="text-xs text-forest-deep font-bold">{reply.message}</p>
+                                    {(repliesByParent[comment.id] || []).map((reply) => {
+                                      const nestedReplies = repliesByParent[reply.id] || [];
+                                      return (
+                                        <div key={reply.id} className="space-y-3">
+                                          <div className="flex gap-2">
+                                            <img
+                                              src={getMemberProfile(reply.authorUid).photoURL}
+                                              className="w-6 h-6 rounded-full border border-white object-cover"
+                                              alt=""
+                                            />
+                                            <div className="flex-1 bg-forest/5 rounded-xl rounded-tl-none p-2 border border-forest/5">
+                                              <div className="flex items-center justify-between gap-2">
+                                                <p className="text-[9px] font-bold text-forest-deep">
+                                                  {reply.authorName || 'Volunteer'} · {formatTimestamp(reply.createdAt)}
+                                                </p>
+                                                <button
+                                                  type="button"
+                                                  onClick={() => handleToggleCommentLike(reply)}
+                                                  className="text-forest-evergreen hover:text-poppy transition-colors"
+                                                >
+                                                  <Heart size={10} className={Array.isArray(reply.likedBy) && user && reply.likedBy.includes(user.uid) ? 'fill-poppy text-poppy' : ''} />
+                                                  <span className="ml-0.5 text-[8px]">{reply.likes || 0}</span>
+                                                </button>
+                                              </div>
+                                              <p className="text-xs text-forest-deep font-bold">{reply.message}</p>
+                                            </div>
+                                          </div>
+
+                                          {/* Third Level Nesting Support */}
+                                          {nestedReplies.length > 0 && (
+                                            <div className="ml-8 space-y-2 border-l-2 border-forest/10 pl-3">
+                                              {nestedReplies.map(nested => (
+                                                <div key={nested.id} className="flex gap-2">
+                                                   <img
+                                                     src={getMemberProfile(nested.authorUid).photoURL}
+                                                     className="w-5 h-5 rounded-full border border-white object-cover"
+                                                     alt=""
+                                                   />
+                                                   <div className="flex-1 bg-white/40 rounded-lg p-2 border border-forest/5">
+                                                     <p className="text-[8px] font-bold text-forest-evergreen">
+                                                       {nested.authorName} · {formatTimestamp(nested.createdAt)}
+                                                     </p>
+                                                     <p className="text-[10px] text-forest-deep font-medium">{nested.message}</p>
+                                                   </div>
+                                                </div>
+                                              ))}
+                                            </div>
+                                          )}
+
+                                          <div className="flex gap-2 ml-8">
+                                            <input
+                                              type="text"
+                                              value={replyDrafts[reply.id] || ''}
+                                              onChange={(event) => setReplyDrafts((prev) => ({ ...prev, [reply.id]: event.target.value }))}
+                                              placeholder="Reply to thread..."
+                                              className="nature-input py-1.5 text-[10px] h-8"
+                                            />
+                                            <button
+                                              type="button"
+                                              onClick={() => handleAddReply(reply.id)}
+                                              disabled={submittingReplyTo === reply.id}
+                                              className="btn-nature px-3 py-0 text-[10px] h-8 shrink-0"
+                                            >
+                                              {submittingReplyTo === reply.id ? <Loader2 size={10} className="animate-spin" /> : 'Reply'}
+                                            </button>
+                                          </div>
                                         </div>
-                                      </div>
-                                    ))}
+                                      );
+                                    })}
 
                                     <div className="flex gap-2">
                                       <input

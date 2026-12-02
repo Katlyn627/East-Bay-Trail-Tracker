@@ -22,21 +22,109 @@ import { useAuth } from '../context/AuthContext';
 
 const REWARDS_CATALOG = [
   // Park Passes
-  { id: 'eb-day-pass', name: 'East Bay Day Pass', category: 'Park Passes', cost: 500, desc: 'Single day vehicle entry to any EBRPD park.', icon: MapIcon },
-  { id: 'ca-state-pass', name: 'CA State Day Pass', category: 'Park Passes', cost: 1200, desc: 'Standard vehicle day-use pass for CA State Parks.', icon: MapIcon },
-  { id: 'eb-annual-pass', name: 'Annual EBRPD Membership', category: 'Park Passes', cost: 5000, desc: 'Year-long access to East Bay Regional Parks.', icon: MapIcon },
+  {
+    id: 'eb-day-pass',
+    name: 'East Bay Day Pass',
+    category: 'Park Passes',
+    cost: 500,
+    desc: 'Single day vehicle entry to any EBRPD park.',
+    icon: MapIcon,
+    image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&q=80&w=400'
+  },
+  {
+    id: 'ca-state-pass',
+    name: 'CA State Day Pass',
+    category: 'Park Passes',
+    cost: 1200,
+    desc: 'Standard vehicle day-use pass for CA State Parks.',
+    icon: MapIcon,
+    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=400'
+  },
+  {
+    id: 'eb-annual-pass',
+    name: 'Annual EBRPD Membership',
+    category: 'Park Passes',
+    cost: 5000,
+    desc: 'Year-long access to East Bay Regional Parks.',
+    icon: MapIcon,
+    image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=400'
+  },
 
   // Hiking Gear
-  { id: 'trail-headlamp', name: 'Trail Headlamp', category: 'Hiking Gear', cost: 1500, desc: '200-lumen LED headlamp for dusk hikes.', icon: Mountain },
-  { id: 'hydration-flask', name: '1L Hydration Flask', category: 'Hiking Gear', cost: 800, desc: 'BPA-free insulated water bottle.', icon: Mountain },
-  { id: 'trekking-poles', name: 'Lightweight Trekking Poles', category: 'Hiking Gear', cost: 3500, desc: 'Collapsible aluminum poles (pair).', icon: Mountain },
-  { id: 'daypack-pouch', name: 'Daypack Organizer', category: 'Hiking Gear', cost: 600, desc: 'Weather-resistant internal mesh pouch.', icon: Mountain },
+  {
+    id: 'trail-headlamp',
+    name: 'Trail Headlamp',
+    category: 'Hiking Gear',
+    cost: 1500,
+    desc: '200-lumen LED headlamp for dusk hikes.',
+    icon: Mountain,
+    image: 'https://images.unsplash.com/photo-1504204267155-aaad8e81290d?auto=format&fit=crop&q=80&w=400'
+  },
+  {
+    id: 'hydration-flask',
+    name: '1L Hydration Flask',
+    category: 'Hiking Gear',
+    cost: 800,
+    desc: 'BPA-free insulated water bottle.',
+    icon: Mountain,
+    image: 'https://images.unsplash.com/photo-1602143394801-ff052306f157?auto=format&fit=crop&q=80&w=400'
+  },
+  {
+    id: 'trekking-poles',
+    name: 'Lightweight Trekking Poles',
+    category: 'Hiking Gear',
+    cost: 3500,
+    desc: 'Collapsible aluminum poles (pair).',
+    icon: Mountain,
+    image: 'https://images.unsplash.com/photo-1533045610271-972173f27471?auto=format&fit=crop&q=80&w=400'
+  },
+  {
+    id: 'daypack-pouch',
+    name: 'Daypack Organizer',
+    category: 'Hiking Gear',
+    cost: 600,
+    desc: 'Weather-resistant internal mesh pouch.',
+    icon: Mountain,
+    image: 'https://images.unsplash.com/photo-1544816153-199d889cc98b?auto=format&fit=crop&q=80&w=400'
+  },
 
   // Outdoor & Nature
-  { id: 'field-notebook', name: 'Field Notebook', category: 'Outdoor & Nature', cost: 400, desc: 'Waterproof pages for trail notes.', icon: Leaf },
-  { id: 'trail-compass', name: 'Magnetic Trail Compass', category: 'Outdoor & Nature', cost: 700, desc: 'Fluid-filled compass with lanyard.', icon: Leaf },
-  { id: 'native-seeds', name: 'Native Seed Pack', category: 'Outdoor & Nature', cost: 200, desc: 'Pollinator-friendly CA wildflower seeds.', icon: Leaf },
-  { id: 'sticker-pack', name: 'Trail Sticker Pack', category: 'Outdoor & Nature', cost: 150, desc: 'Set of 5 high-durability vinyl stickers.', icon: Leaf },
+  {
+    id: 'field-notebook',
+    name: 'Field Notebook',
+    category: 'Outdoor & Nature',
+    cost: 400,
+    desc: 'Waterproof pages for trail notes.',
+    icon: Leaf,
+    image: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&q=80&w=400'
+  },
+  {
+    id: 'trail-compass',
+    name: 'Magnetic Trail Compass',
+    category: 'Outdoor & Nature',
+    cost: 700,
+    desc: 'Fluid-filled compass with lanyard.',
+    icon: Leaf,
+    image: 'https://images.unsplash.com/photo-1533234458544-aa736f619a30?auto=format&fit=crop&q=80&w=400'
+  },
+  {
+    id: 'native-seeds',
+    name: 'Native Seed Pack',
+    category: 'Outdoor & Nature',
+    cost: 200,
+    desc: 'Pollinator-friendly CA wildflower seeds.',
+    icon: Leaf,
+    image: 'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=400'
+  },
+  {
+    id: 'sticker-pack',
+    name: 'Trail Sticker Pack',
+    category: 'Outdoor & Nature',
+    cost: 150,
+    desc: 'Set of 5 high-durability vinyl stickers.',
+    icon: Leaf,
+    image: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&q=80&w=400'
+  },
 ];
 
 const RewardsHub = ({ isOpen, onClose, pointsBalance }) => {
@@ -265,8 +353,25 @@ const RewardsHub = ({ isOpen, onClose, pointsBalance }) => {
                       className={`group rounded-2xl border bg-white p-5 shadow-sm transition-all hover:shadow-md ${style?.border || 'border-stone-200'}`}
                     >
                       <div className="flex items-start gap-4">
-                        <div className={`p-4 rounded-2xl shrink-0 transition-colors ${style?.iconBg || 'bg-stone-50'} ${style?.icon || 'text-stone-600'}`}>
-                          <reward.icon size={24} strokeWidth={2.5} />
+                        <div className="relative shrink-0">
+                          <div className={`w-20 h-20 rounded-2xl overflow-hidden border-2 ${style?.border || 'border-stone-100 shadow-sm'}`}>
+                            {reward.image ? (
+                              <img
+                                src={reward.image}
+                                alt={reward.name}
+                                className="w-full h-full object-cover"
+                                onError={(e) => {
+                                  e.target.style.display = 'none';
+                                  e.target.nextSibling.style.display = 'flex';
+                                }}
+                              />
+                            ) : null}
+                            <div
+                              className={`w-full h-full items-center justify-center transition-colors ${style?.iconBg || 'bg-stone-50'} ${style?.icon || 'text-stone-600'} ${reward.image ? 'hidden' : 'flex'}`}
+                            >
+                              <reward.icon size={24} strokeWidth={2.5} />
+                            </div>
+                          </div>
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between items-start mb-1">

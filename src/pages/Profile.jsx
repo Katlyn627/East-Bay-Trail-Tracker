@@ -28,6 +28,7 @@ const WILDLIFE_BADGES = [
     title: 'Redwood Sentinel',
     milestone: '100+ miles logged',
     icon: Mountain,
+    image: 'https://images.unsplash.com/photo-1547285183-b778263901ba?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.totalMiles,
     target: 100,
     accent: 'from-forest-deep via-forest to-forest-evergreen',
@@ -37,6 +38,7 @@ const WILDLIFE_BADGES = [
     title: 'Red Fox Trailblazer',
     milestone: '5+ unique parks explored',
     icon: PawPrint,
+    image: 'https://images.unsplash.com/photo-1474511320721-9a6ee39b3534?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.uniqueTrailsCount,
     target: 5,
     accent: 'from-poppy via-earth-clay to-gold',
@@ -46,6 +48,7 @@ const WILDLIFE_BADGES = [
     title: 'Golden Eagle Guardian',
     milestone: '50+ volunteer hours',
     icon: Feather,
+    image: 'https://images.unsplash.com/photo-1611689225620-3e70248bc0f0?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.totalHours,
     target: 50,
     accent: 'from-earth via-earth-sand to-gold',
@@ -55,6 +58,7 @@ const WILDLIFE_BADGES = [
     title: 'Native Fern Protector',
     milestone: '10+ trash cleanups completed',
     icon: Sprout,
+    image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.totalBags,
     target: 10,
     accent: 'from-forest-deep via-forest to-forest-evergreen',
@@ -64,6 +68,7 @@ const WILDLIFE_BADGES = [
     title: 'California Grizzly Community Champion',
     milestone: 'Top community contributor',
     icon: Trees,
+    image: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&q=80&w=200',
     progress: (stats) => stats.pointsBalance,
     target: 1000,
     accent: 'from-forest-deep via-forest to-forest-evergreen',
@@ -71,10 +76,10 @@ const WILDLIFE_BADGES = [
 ];
 
 const TIER_MILESTONES = [
-  { name: 'Sprout Tier', target: 100, perk: 'Starter impact badge bundle' },
-  { name: 'Canopy Tier', target: 300, perk: 'Priority RSVP badge + recognition highlight' },
-  { name: 'Ridge Tier', target: 600, perk: 'Community leader spotlight + partner perks' },
-  { name: 'Summit Tier', target: 1000, perk: 'Top community contributor status and annual impact honors' },
+  { name: 'Sprout Tier', target: 100, perk: 'Starter impact badge bundle', icon: Sprout, image: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=100' },
+  { name: 'Canopy Tier', target: 300, perk: 'Priority RSVP badge + recognition highlight', icon: Trees, image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=100' },
+  { name: 'Ridge Tier', target: 600, perk: 'Mt. Diablo Ridge spotlight + partner perks', icon: MapPinned, image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=100' },
+  { name: 'Summit Tier', target: 1000, perk: 'Mountain Summit honors and impact awards', icon: Mountain, image: 'https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&q=80&w=100' },
 ];
 
 const EBTT_LOGO_SRC = '/ebtt-app-icon.png';
@@ -252,27 +257,29 @@ const Profile = () => {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-4 shadow-sm">
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
+            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-3 shadow-sm min-w-0">
               <div className="flex items-center gap-2">
-                <Mail size={15} className="text-forest-evergreen" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Email</span>
+                <Mail size={14} className="text-forest-evergreen shrink-0" />
+                <span className="text-[9px] font-black uppercase tracking-widest text-forest-evergreen">Email</span>
               </div>
-              <p className="mt-2 text-sm font-bold text-stone-800 truncate">{user?.email || userProfile?.email || 'No email available'}</p>
+              <p className="mt-1 text-xs sm:text-sm font-bold text-stone-800 break-all leading-tight">
+                {user?.email || userProfile?.email || 'No email available'}
+              </p>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-4 shadow-sm">
+            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-3 shadow-sm">
               <div className="flex items-center gap-2">
-                <CalendarDays size={15} className="text-forest-evergreen" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Joined</span>
+                <CalendarDays size={14} className="text-forest-evergreen shrink-0" />
+                <span className="text-[9px] font-black uppercase tracking-widest text-forest-evergreen">Joined</span>
               </div>
-              <p className="mt-2 text-sm font-bold text-stone-800">{formatDate(joinDateValue)}</p>
+              <p className="mt-1 text-xs sm:text-sm font-bold text-stone-800">{formatDate(joinDateValue)}</p>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-4 shadow-sm">
+            <div className="rounded-2xl border border-stone-200 bg-sage-mist/50 p-3 shadow-sm">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={15} className="text-forest-evergreen" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Status</span>
+                <ShieldCheck size={14} className="text-forest-evergreen shrink-0" />
+                <span className="text-[9px] font-black uppercase tracking-widest text-forest-evergreen">Status</span>
               </div>
-              <p className="mt-2 text-sm font-bold text-stone-800">Verified Contributor</p>
+              <p className="mt-1 text-xs sm:text-sm font-bold text-stone-800">Verified Contributor</p>
             </div>
           </div>
         </div>
@@ -282,92 +289,90 @@ const Profile = () => {
       </section>
 
 
-      <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
-        <section className="rounded-2xl border border-stone-200/80 bg-white shadow-sm p-5 sm:p-6 flex flex-col">
-          <div className="mb-6 flex items-center justify-between gap-3">
+      <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
+        <section className="rounded-2xl border border-stone-200/80 bg-white shadow-sm p-4 sm:p-5 flex flex-col">
+          <div className="mb-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="nature-badge-forest p-2.5 shrink-0">
-                <Leaf size={24} />
+              <div className="nature-badge-forest p-2 shrink-0">
+                <Leaf size={20} />
               </div>
               <div className="min-w-0">
-                <h3 className="text-2xl font-heading text-stone-900 truncate">Impact Snapshot</h3>
-                <p className="text-sm text-stone-600 font-bold truncate">Your conservation contributions.</p>
+                <h3 className="text-xl font-heading text-stone-900 truncate">Impact Snapshot</h3>
+                <p className="text-[10px] text-stone-500 font-bold uppercase tracking-wider truncate">Conservation contributions</p>
               </div>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3 flex-1">
-            <div className="rounded-2xl border border-forest-evergreen/10 bg-forest-evergreen/5 p-5">
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-forest-evergreen">Bags</p>
-                <Trash2 size={20} className="text-forest-evergreen" />
+          <div className="grid gap-3 grid-cols-3 flex-1">
+            <div className="rounded-xl border border-forest-evergreen/10 bg-forest-evergreen/5 p-3">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <p className="text-[9px] font-black uppercase tracking-widest text-forest-evergreen">Bags</p>
+                <Trash2 size={16} className="text-forest-evergreen" />
               </div>
-              <p className="text-3xl font-black text-stone-900">{formatMetric(userStats.totalBags)}</p>
+              <p className="text-2xl font-black text-stone-900">{formatMetric(userStats.totalBags)}</p>
             </div>
 
-            <div className="rounded-2xl border border-lupine/10 bg-lupine/5 p-5">
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-lupine">Miles</p>
-                <Footprints size={20} className="text-lupine" />
+            <div className="rounded-xl border border-lupine/10 bg-lupine/5 p-3">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <p className="text-[9px] font-black uppercase tracking-widest text-lupine">Miles</p>
+                <Footprints size={16} className="text-lupine" />
               </div>
-              <p className="text-3xl font-black text-stone-900">{formatMetric(userStats.totalMiles)}</p>
+              <p className="text-2xl font-black text-stone-900">{formatMetric(userStats.totalMiles)}</p>
             </div>
 
-            <div className="rounded-2xl border border-poppy/10 bg-poppy/5 p-5">
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-poppy">Hours</p>
-                <Clock3 size={20} className="text-poppy" />
+            <div className="rounded-xl border border-poppy/10 bg-poppy/5 p-3">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <p className="text-[9px] font-black uppercase tracking-widest text-poppy">Hours</p>
+                <Clock3 size={16} className="text-poppy" />
               </div>
-              <p className="text-3xl font-black text-stone-900">{formatMetric(userStats.totalHours)}</p>
+              <p className="text-2xl font-black text-stone-900">{formatMetric(userStats.totalHours)}</p>
             </div>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-stone-200/80 bg-white shadow-sm p-5 sm:p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="nature-badge-forest p-2.5 shrink-0">
-              <AwardIcon size={24} className="text-poppy" />
+        <section className="rounded-2xl border border-stone-200/80 bg-white shadow-sm p-4 sm:p-5">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="nature-badge-forest p-2 shrink-0">
+              <AwardIcon size={20} className="text-poppy" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-2xl font-heading text-stone-900 truncate">Tier Rewards</h3>
-              <p className="text-sm text-stone-600 font-bold truncate">Milestones in your volunteer journey.</p>
+              <h3 className="text-xl font-heading text-stone-900 truncate">Tier Rewards</h3>
+              <p className="text-[10px] text-stone-500 font-bold uppercase tracking-wider truncate">Volunteer journey milestones</p>
             </div>
           </div>
 
-          <div className="space-y-4">
-            {tierProgress.map((tier) => (
-              <article key={tier.name} className="rounded-2xl border border-stone-200/80 bg-stone-50/50 p-4 transition-colors hover:bg-stone-50">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 text-sm font-bold text-stone-900">
-                    <Trees size={16} className={tier.achieved ? 'text-forest' : 'text-stone-400'} />
-                    {tier.name}
+          <div className="space-y-2">
+            {tierProgress.map((tier) => {
+              const TierIcon = tier.icon || Trees;
+              return (
+                <article key={tier.name} className="rounded-xl border border-stone-200/80 bg-stone-50/50 p-2 transition-colors hover:bg-stone-50">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-tight text-stone-900">
+                      {tier.image ? (
+                        <img src={tier.image} alt="" className={`w-5 h-5 rounded-md object-cover ${tier.achieved ? '' : 'grayscale opacity-50'}`} />
+                      ) : (
+                        <TierIcon size={14} className={tier.achieved ? 'text-forest' : 'text-stone-400'} />
+                      )}
+                      {tier.name}
+                    </div>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-stone-500">{tier.target} pts</span>
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-stone-500">{tier.target} pts</span>
-                </div>
 
-                <p className="mt-1 text-xs font-bold text-stone-600">{tier.perk}</p>
-
-                <div className="mt-3 h-2.5 w-full rounded-full bg-stone-200 overflow-hidden">
-                  <div
-                    className={`h-full transition-all duration-1000 ${tier.achieved ? 'bg-forest' : 'bg-forest-evergreen'}`}
-                    style={{ width: `${tier.achieved ? 100 : tier.progressInsideTier}%` }}
-                  />
-                </div>
-
-                <p className="mt-2 text-[10px] font-black uppercase text-stone-500">
-                  {tier.achieved ? 'Unlocked' : `${Math.round(tier.progressInsideTier)}% complete`}
-                </p>
-              </article>
-            ))}
+                  <div className="h-1.5 w-full rounded-full bg-stone-200 overflow-hidden">
+                    <div
+                      className={`h-full transition-all duration-1000 ${tier.achieved ? 'bg-forest' : 'bg-forest-evergreen'}`}
+                      style={{ width: `${tier.achieved ? 100 : tier.progressInsideTier}%` }}
+                    />
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          <div className="mt-6 rounded-2xl border-2 border-dashed border-poppy/40 bg-poppy/5 p-4">
-            <p className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-poppy">
-              <Sprout size={16} />
-              Next objective
-            </p>
-            <p className="mt-1 text-sm font-bold text-stone-900">
-              Reach {formatMetric(nextTierGap)} more points to unlock {nextTier.name}.
+          <div className="mt-3 rounded-xl border-2 border-dashed border-poppy/30 bg-poppy/5 p-2.5">
+            <p className="text-[9px] font-black uppercase tracking-widest text-poppy flex items-center gap-1.5">
+              <Sparkles size={12} />
+              Goal: {formatMetric(nextTierGap)} pts to {nextTier.name}
             </p>
           </div>
         </section>
@@ -404,8 +409,13 @@ const Profile = () => {
                     <p className="text-[10px] font-black uppercase tracking-widest text-stone-500 truncate">{badge.milestone}</p>
                     <h4 className="mt-2 text-lg font-heading font-bold text-stone-900 truncate">{badge.title}</h4>
                   </div>
-                  <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${badge.accent} text-white shadow-lg group-hover:scale-110 transition-transform`}>
-                    <Icon size={24} />
+                  <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${badge.accent} text-white shadow-lg group-hover:scale-110 transition-transform overflow-hidden relative`}>
+                    {badge.image ? (
+                      <img src={badge.image} alt="" className={`absolute inset-0 w-full h-full object-cover ${badge.unlocked ? '' : 'grayscale opacity-40'}`} />
+                    ) : (
+                      <Icon size={24} />
+                    )}
+                    {!badge.unlocked && !badge.image && <Icon size={24} className="opacity-50" />}
                   </div>
                 </div>
 
