@@ -1103,9 +1103,19 @@ const CommunityBoard = () => {
                                                      alt=""
                                                    />
                                                    <div className="flex-1 bg-white/40 rounded-lg p-2 border border-forest/5">
-                                                     <p className="text-[8px] font-bold text-forest-evergreen">
-                                                       {nested.authorName} · {formatTimestamp(nested.createdAt)}
-                                                     </p>
+                                                     <div className="flex items-center justify-between gap-2">
+                                                       <p className="text-[8px] font-bold text-forest-evergreen">
+                                                         {nested.authorName} · {formatTimestamp(nested.createdAt)}
+                                                       </p>
+                                                       <button
+                                                         type="button"
+                                                         onClick={() => handleToggleCommentLike(nested)}
+                                                         className="text-forest-evergreen hover:text-poppy transition-colors"
+                                                       >
+                                                         <Heart size={8} className={Array.isArray(nested.likedBy) && user && nested.likedBy.includes(user.uid) ? 'fill-poppy text-poppy' : ''} />
+                                                         <span className="ml-0.5 text-[7px]">{nested.likes || 0}</span>
+                                                       </button>
+                                                     </div>
                                                      <p className="text-[10px] text-forest-deep font-medium">{nested.message}</p>
                                                    </div>
                                                 </div>
